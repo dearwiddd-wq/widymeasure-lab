@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17476a">
+<title>WidyMeasure Lab — Digital Precision Measurement Workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#173d34;--blue:#315f69;--blue2:#5d8790;--green:#26704c;--green2:#48a36b;--yellow:#f1b943;--gold:#c98528;--cream:#fff8e8;--ink:#263b36;--muted:#71817a;--line:#d9e2d7;--white:#fff;--shadow:0 18px 38px rgba(25,53,42,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:light}body{margin:0;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:var(--ink);background:linear-gradient(115deg,rgba(236,243,232,.34),rgba(247,242,222,.30) 52%,rgba(224,236,227,.36)),url('assets/workshop-bg.webp') center center/cover fixed no-repeat;position:relative;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,rgba(239,247,248,.78),rgba(248,249,240,.74) 48%,rgba(231,242,244,.78))}
+button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f0c354;outline-offset:3px}
+.hidden{display:none!important}.wrap{width:min(1180px,92%);margin:auto}
+.topbar{height:72px;position:sticky;top:0;z-index:50;background:rgba(250,249,237,.96);backdrop-filter:blur(12px);border-bottom:1px solid #dbe6df;box-shadow:0 4px 18px rgba(24,58,44,.10)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:19px;font-weight:900;letter-spacing:-.5px}.brand-icon{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#1e7651,#123d55);display:grid;place-items:center;color:#fff;font-size:23px;box-shadow:0 4px 0 #0e3345}.nav-right{display:flex;align-items:center;gap:10px}.xp-pill{background:linear-gradient(#fff4cd,#ffedb2);border:1px solid #f3d88b;color:#765313;padding:9px 14px;border-radius:13px;font-size:12px;font-weight:900;box-shadow:0 3px 0 #ddc17b}.nav-home{font-size:12px}
+.btn3d{border:1px solid rgba(255,255,255,.65);border-radius:15px;padding:12px 20px;font-size:13px;font-weight:900;letter-spacing:.1px;transition:transform .14s,box-shadow .14s,filter .14s;transform:translateY(0);box-shadow:0 5px 0 #174a67,0 9px 16px rgba(18,56,78,.16);background:linear-gradient(180deg,#4c9dcd,#2379a9);color:#fff}
+.btn3d.green{background:linear-gradient(180deg,#54b76e,#27804d);box-shadow:0 5px 0 #185832,0 9px 16px rgba(18,66,44,.18)}
+.btn3d.yellow{background:linear-gradient(180deg,#ffdc72,#efb431);color:#294454;box-shadow:0 5px 0 #bd841d,0 9px 16px rgba(120,82,18,.16)}
+.btn3d.cream{background:linear-gradient(180deg,#fffef8,#f2e9d0);color:#2c5264;border:1px solid #e8dfc6;box-shadow:0 5px 0 #c9c4ad,0 9px 16px rgba(18,56,78,.12)}
+.btn3d.purple{background:linear-gradient(180deg,#9e92d8,#776bb5);box-shadow:0 5px 0 #534a8d,0 9px 16px rgba(50,43,100,.16)}
+.btn3d:hover{transform:translateY(-2px);filter:brightness(1.03)}.btn3d:active{transform:translateY(4px);box-shadow:0 1px 0 #174a67,0 3px 7px rgba(18,56,78,.16)}
+.screen{min-height:calc(100vh - 72px)}.home{padding:48px 0 54px;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(238,245,229,.78),rgba(249,243,222,.73)),url('assets/workshop-bg.webp') center/cover}
+.home:before,.home:after{content:"";position:absolute;pointer-events:none;z-index:0}
+.home:before{width:210px;height:210px;right:-55px;top:15px;border:22px dashed rgba(48,113,143,.13);border-radius:50%;animation:spin 38s linear infinite}
+.home:after{width:130px;height:130px;left:-52px;bottom:30px;border:15px dashed rgba(227,166,48,.22);border-radius:50%;animation:spin 28s linear infinite reverse}
+.home-inner{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center;position:relative;z-index:1}
+.home-copy{padding:20px 0 16px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:#e2f0e5;border:1px solid #c5dfc9;color:#32734b;font-size:10px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}
+.home h1{color:#173d34;font-size:clamp(40px,5.5vw,66px);line-height:1.03;letter-spacing:-2.6px;margin:18px 0 16px;font-weight:1000}.home h1 span{color:#c88928}.home-lead{font-size:15px;line-height:1.85;color:#536e7c;max-width:610px;margin:0}
+.home-fact{margin-top:20px;padding:13px 16px;border:1px solid #d9e5dc;border-left:5px solid #e7b83f;border-radius:14px;background:rgba(255,255,250,.82);max-width:610px;box-shadow:0 5px 16px #234d5d0c}
+.home-fact b{display:block;color:#315f4a;font-size:11px;margin-bottom:4px}.home-fact p{margin:0;font-size:10px;line-height:1.55;color:#697c81}
+.home-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}.home-note{margin-top:18px;color:#7c8d91;font-size:10px;font-weight:700;letter-spacing:.25px}
+.hero-art{min-height:500px;display:flex;align-items:flex-end;justify-content:center;position:relative;isolation:isolate}
+.hero-art:before{content:"";position:absolute;bottom:22px;left:8%;right:2%;height:270px;border-radius:45% 45% 22px 22px;background:linear-gradient(135deg,#d7e9e7aa,#fff3d488);border:1px solid #ffffffa8;box-shadow:0 18px 40px #274c5b18;z-index:-1}
+.technician{height:min(520px,42vw);max-height:520px;width:auto;max-width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 14px rgba(34,62,76,.2));animation:characterBob 4.8s ease-in-out infinite;transform-origin:bottom center}
+.floating-tool{position:absolute;z-index:2;animation:floatTool 4s ease-in-out infinite}
+.floating-tool.caliper{right:1%;top:4%;font-size:50px;transform:rotate(-18deg)}
+.floating-tool.gear{left:1%;top:20%;font-size:47px;animation:spin 22s linear infinite}
+.floating-tool.bolt{right:8%;bottom:18%;font-size:30px;animation-delay:-2s}
+.hero-label{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff8e7;border:1px solid #ead6a3;padding:9px 16px;border-radius:999px;color:#315b49;font-weight:900;font-size:10px;box-shadow:0 4px 0 #d9c28f}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes characterBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes floatTool{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(7deg)}}
+.screw-deco{position:fixed;z-index:1;pointer-events:none;color:#d79d31;opacity:.22;font-size:42px;animation:spin 36s linear infinite}
+.explore-screen{padding:34px 0 64px;background:linear-gradient(rgba(232,242,228,.78),rgba(248,244,226,.74)),url('assets/workshop-bg.webp') center/cover fixed;position:relative}
+.explore-head{text-align:center;max-width:760px;margin:12px auto 30px}.explore-head .mini{font-size:10px;letter-spacing:1.8px;font-weight:900;color:#4b8b73}.explore-head h2{font-size:clamp(30px,4vw,42px);color:#173d34;margin:7px 0 5px;letter-spacing:-1px}.explore-head p{margin:0;color:#6b8088;font-size:13px;line-height:1.6}
+.plate-title{display:inline-block;background:linear-gradient(#fff6d9,#f2d58b);border:2px solid white;border-radius:15px;padding:11px 25px;box-shadow:0 5px 0 #c9a75c,0 10px 17px #354f5b12}
+.activity-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.activity-card{border:2px solid rgba(255,255,255,.92);border-radius:23px;overflow:hidden;min-height:325px;display:flex;flex-direction:column;padding:0 17px 19px;box-shadow:0 7px 0 #cbd8c8,0 16px 30px rgba(35,64,45,.17);transition:transform .2s,box-shadow .2s;background:#fff}
+.activity-card:hover{transform:translateY(-7px);box-shadow:0 12px 0 #c2d9cf,0 21px 32px #193f5425}
+.activity-card.yellow{background:linear-gradient(180deg,#fff2c7,#fffefa)}.activity-card.green{background:linear-gradient(180deg,#e1f3d4,#fffefa)}.activity-card.blue{background:linear-gradient(180deg,#ddf2fa,#fffefa)}.activity-card.purple{background:linear-gradient(180deg,#efe8fb,#fffefa)}
+.card-illustration{height:135px;margin:0 -17px 12px;display:grid;place-items:center;position:relative;overflow:hidden}
+.activity-card.yellow .card-illustration{background:linear-gradient(135deg,#f9dc86,#fff0c2)}.activity-card.green .card-illustration{background:linear-gradient(135deg,#c7e8a8,#e9f7d5)}.activity-card.blue .card-illustration{background:linear-gradient(135deg,#bde8f6,#e5f8fc)}.activity-card.purple .card-illustration{background:linear-gradient(135deg,#d9cef6,#f1eafc)}
+.card-illustration:after{content:"";position:absolute;width:190px;height:190px;border:1px dashed #ffffffa8;border-radius:50%;animation:spin 30s linear infinite}
+.card-emoji{font-size:64px;filter:drop-shadow(0 8px 4px #264b5c28);z-index:1;animation:cardFloat 4s ease-in-out infinite}
+@keyframes cardFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.card-number{font-size:10px;font-weight:900;letter-spacing:1px;color:#78908e}.activity-card h3{color:#214c61;margin:2px 0 7px;font-size:18px}.activity-card p{margin:0 0 16px;color:#627b84;font-size:11px;line-height:1.65;flex:1}.activity-card .btn3d{width:100%;text-align:center}
+.content-screen{padding:26px 0 65px;min-height:calc(100vh - 72px);background:linear-gradient(rgba(235,243,231,.58),rgba(248,244,227,.56)),url('assets/workshop-bg.webp') center/cover fixed}
+
+.activity-card,.panel,.measure-zone{position:relative}
+.panel:before{content:"";position:absolute;inset:8px;border:1px solid rgba(189,151,76,.12);border-radius:16px;pointer-events:none}
+.activity-card:before{content:"";position:absolute;top:-35px;right:-35px;width:110px;height:110px;border:1px solid rgba(255,255,255,.65);border-radius:50%;pointer-events:none}
+.activity-card:after{content:"";position:absolute;bottom:10px;right:14px;width:26px;height:26px;border:3px solid rgba(183,139,52,.18);border-radius:50%;box-shadow:inset 0 0 0 4px rgba(255,255,255,.3);pointer-events:none}
+.measure-zone:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(40,91,67,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(40,91,67,.045) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.backrow{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}.page-heading h2{margin:0;color:#173d34;font-size:30px;letter-spacing:-.7px}.page-heading p{margin:5px 0 0;color:#71838b;font-size:12px;line-height:1.65}
+.panel{background:rgba(255,254,247,.96);border:1px solid #dbe7e5;border-radius:22px;padding:22px;box-shadow:0 12px 30px rgba(30,65,46,.12)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.instruction{font-size:11px;color:#6f8389;line-height:1.7}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tool-choice{border:2px solid #dce7e7;background:#fff;border-radius:16px;padding:13px 10px;text-align:center;color:#2a5264;box-shadow:0 4px 0 #d7e2e1;transition:.16s}
+.tool-choice:hover{transform:translateY(-2px)}.tool-choice.active{border-color:#4b9c73;background:#edf8ec;box-shadow:0 4px 0 #91bd93}
+.tool-choice .tool-emoji{display:block;font-size:31px;margin-bottom:5px}.tool-choice b{font-size:12px;display:block}.tool-choice small{font-size:9px;color:#78908f}
+.object-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.object-card{border:2px solid #e0e8e3;background:linear-gradient(145deg,#fff,#f4f8ef);border-radius:14px;padding:11px;text-align:left;color:#285064;box-shadow:0 4px 0 #e0e7dc;transition:.16s}
+.object-card:hover{transform:translateY(-2px);border-color:#97c59a}.object-card.active{border-color:#3c9160;background:#e8f5e8;box-shadow:0 4px 0 #98c39d}
+.object-icon{height:48px;display:grid;place-items:center;font-size:33px}.object-card b{display:block;font-size:11px}.object-card small{color:#788b8f;font-size:9px}
+.measure-zone{min-height:290px;background:linear-gradient(145deg,rgba(214,231,217,.96),rgba(255,247,225,.97));border:2px dashed #adc5c6;border-radius:18px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden}
+.measure-zone.over{background:#e4f6df;border-color:#3c9960}
+.measure-zone .zone-hint{font-size:11px;color:#668087;font-weight:800;text-align:center}
+.measure-object{display:none}.measurement-scene{width:min(100%,520px);min-height:190px;display:grid;place-items:center;filter:drop-shadow(0 10px 10px rgba(32,54,53,.16));position:relative;z-index:1}.measurement-scene svg{width:100%;height:auto;max-height:245px;overflow:visible}.measure-zone .zone-hint{position:relative;z-index:1}.measure-actions,.readout,.feedback{position:relative;z-index:1}
+.instrument-visual{width:min(100%,570px);min-height:210px;display:grid;place-items:center;position:relative;z-index:1}
+.instrument-visual svg{width:100%;height:auto;max-height:270px;overflow:visible}
+.tool-motion{width:min(100%,470px);padding:10px 15px;margin:0 auto 10px;background:rgba(255,255,255,.76);border:1px solid #d5e2d8;border-radius:13px;position:relative;z-index:2}.tool-motion label{display:flex;justify-content:space-between;gap:10px;font-size:10px;font-weight:800;color:#355c4c}.tool-motion input{width:100%;accent-color:#28794e;margin:8px 0 2px}.tool-motion small{display:block;color:#71847a;font-size:9px;line-height:1.5}.readout{background:#163c50;color:#dff2a7;border:6px solid #244d5d;border-radius:14px;padding:10px 20px;min-width:175px;text-align:center;box-shadow:inset 0 0 15px #071e2b55,0 7px 0 #0e2d3e}
+.readout small{display:block;color:#adc6ae;font-size:9px;letter-spacing:1px}.readout strong{font:900 27px ui-monospace,monospace;letter-spacing:1px}.readout em{font-size:10px;font-style:normal;color:#c6d9a2}
+.measure-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.feedback{border-radius:13px;padding:12px 14px;background:#eef6eb;border:1px solid #d8e8d1;color:#486d4f;font-size:11px;line-height:1.7;min-height:48px;width:100%}
+.sample-pills{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.sample-pill{border:1px solid #d7e3d8;background:#fffefa;border-radius:999px;padding:7px 11px;color:#426577;font-size:10px;font-weight:900}.sample-pill.active{background:#e3f4df;border-color:#65a36c;color:#2d6d40}
+.measure-log{width:100%;border-collapse:collapse;font-size:10px;margin-top:8px}.measure-log th{background:#eaf2ea;color:#3d654e;text-align:left;padding:8px}.measure-log td{padding:8px;border-bottom:1px solid #e8ede5;color:#5e7480}
+.result-highlight{background:#e7f4df;border:1px solid #cde4c6;border-radius:14px;padding:15px;text-align:center}.result-highlight strong{display:block;font-size:27px;color:#1d5d39}.result-highlight small{font-size:10px;color:#607f63}
+.challenge-layout{display:grid;grid-template-columns:260px 1fr;gap:18px}.challenge-side{background:linear-gradient(145deg,#214f69,#173b56);color:white;border-radius:18px;padding:18px}.challenge-side h3{margin:0 0 6px;font-size:15px}.challenge-side p{margin:0;color:#c7dbe1;font-size:10px;line-height:1.7}.progress-track{height:9px;background:#ffffff2a;border-radius:99px;margin:14px 0;overflow:hidden}.progress-track span{display:block;height:100%;background:#f4c54c;width:0;transition:width .3s}
+.question-card{background:#fff;border:1px solid #dce7e5;border-radius:18px;padding:22px}.question-meta{display:flex;justify-content:space-between;color:#6d8d8c;font-size:9px;font-weight:900;letter-spacing:1px}.question-card h3{font-size:17px;color:#214d61;line-height:1.55;margin:14px 0}
+.option-list{display:grid;gap:9px}.option{width:100%;text-align:left;padding:12px 14px;border:1px solid #dce7e4;border-radius:13px;background:#fffdf6;color:#365c6a;font-size:11px;font-weight:800;box-shadow:0 3px 0 #e0e7df;transition:.14s}
+.option:hover{transform:translateY(-2px);border-color:#8fbf9a}.option.correct{background:#e6f6df;border-color:#62a76c}.option.wrong{background:#fff0e9;border-color:#e6a17d}
+.result-summary{padding:20px;border-radius:18px;background:linear-gradient(135deg,#fff3d0,#eef7e7);text-align:center}
+.footer{padding:20px 0 30px;text-align:center;color:#819394;font-size:10px}
+@media(max-width:920px){.activity-grid{grid-template-columns:repeat(2,1fr)}.home-inner{grid-template-columns:1fr 1fr;gap:15px}.hero-art{min-height:420px}.technician{height:430px}.challenge-layout{grid-template-columns:1fr}.tool-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.topbar{height:64px}.brand{font-size:15px}.brand-icon{width:36px;height:36px}.xp-pill{font-size:10px;padding:7px 9px}.nav-home{font-size:10px;padding:8px 10px}.home{padding:26px 0 35px}.home-inner{grid-template-columns:1fr}.home-copy{padding:5px 0}.home h1{font-size:42px}.hero-art{min-height:300px}.technician{height:335px}.floating-tool.caliper{font-size:33px}.hero-label{font-size:9px}.activity-grid{grid-template-columns:1fr 1fr;gap:10px}.activity-card{padding:0 11px 14px;min-height:290px}.card-illustration{height:110px;margin-left:-11px;margin-right:-11px}.activity-card h3{font-size:14px}.activity-card p{font-size:10px}.btn3d{padding:10px 13px;font-size:11px}.two-col{grid-template-columns:1fr}.object-grid{grid-template-columns:repeat(2,1fr)}.tool-grid{grid-template-columns:repeat(3,1fr)}.page-heading h2{font-size:24px}.panel{padding:15px}}
+
+/* WidyMeasure Lab visual refresh */
+:root{--coral:#e77d68;--violet:#8072c6;--teal:#3f9b9a;--sky:#68a9d4;--rose:#d9789c;--lime:#a7b94d}
+.content-screen{background:linear-gradient(135deg,rgba(248,249,242,.24),rgba(234,243,245,.20))}
+.panel{border:1px solid rgba(255,255,255,.95)!important;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(247,250,246,.92))!important;box-shadow:0 12px 0 rgba(40,73,82,.055),0 20px 38px rgba(34,65,77,.11),inset 0 1px 0 #fff!important;border-radius:24px!important}
+.tool-choice{background:linear-gradient(145deg,#fff,#f0f6f3)!important;border:1px solid #dce7e5!important;box-shadow:0 5px 0 #cbd8d7,0 10px 18px rgba(38,70,83,.10)!important;border-radius:22px!important;transition:.18s!important}
+.tool-choice:nth-child(2){background:linear-gradient(145deg,#fff,#f0f3fb)!important}
+.tool-choice:nth-child(3){background:linear-gradient(145deg,#fff,#fff2ed)!important}
+.tool-choice:hover,.object-card:hover{transform:translateY(-4px);filter:saturate(1.08)}
+.tool-choice.active{border:2px solid #399b86!important;background:linear-gradient(145deg,#e7f7ef,#dceff2)!important;box-shadow:0 5px 0 #5b9d8b,0 12px 20px rgba(32,111,89,.16)!important}
+.object-card{background:linear-gradient(145deg,#fff,#f1f6f7)!important;border:1px solid #dce6e8!important;border-radius:19px!important;box-shadow:0 5px 0 #d3dfe0,0 10px 16px rgba(34,65,77,.08)!important;transition:.18s!important}
+.object-card:nth-child(3n+2){background:linear-gradient(145deg,#fff,#f4f0fc)!important}
+.object-card:nth-child(3n){background:linear-gradient(145deg,#fff,#fff3ed)!important}
+.object-card.active{border:2px solid #398e79!important;background:linear-gradient(145deg,#e7f6ec,#e8f2fc)!important;box-shadow:0 5px 0 #6da58f,0 12px 20px rgba(32,111,89,.15)!important}
+.sample-pill{border:1px solid #dce5e7!important;background:linear-gradient(#fff,#f1f4f7)!important;box-shadow:0 3px 0 #d8e0e2!important}
+.sample-pill:nth-child(2n){background:linear-gradient(#fff,#f1edfb)!important}
+.sample-pill.active{background:linear-gradient(#e7f5ed,#dcefeb)!important;border-color:#5b9d8b!important}
+.measure-zone{background:linear-gradient(145deg,rgba(239,248,245,.97),rgba(246,242,231,.96))!important;border:2px dashed #91b6b4!important;box-shadow:inset 0 2px 12px rgba(38,77,84,.08),0 9px 20px rgba(42,77,84,.08)!important;border-radius:24px!important}
+.readout{background:linear-gradient(145deg,#123b54,#205c70)!important;box-shadow:inset 0 2px 8px rgba(255,255,255,.13),0 7px 0 #0b2c40,0 14px 22px rgba(22,55,71,.22)!important}
+.guide-fact{background:linear-gradient(145deg,#fff,#f1f6fa)!important;border:1px solid #e1e9ed!important;border-radius:17px!important;box-shadow:0 4px 0 #dce6e9,0 8px 14px rgba(39,73,85,.06)!important;padding:13px!important}
+.guide-fact:nth-child(3n+2){background:linear-gradient(145deg,#fff,#f4effb)!important}
+.guide-fact:nth-child(3n){background:linear-gradient(145deg,#fff,#fff1ed)!important}
+.guide-callout{border-left:5px solid var(--coral)!important;background:linear-gradient(110deg,#fff0e9,#fff8e8)!important;border-radius:15px!important;padding:15px!important}
+.guide-steps{background:linear-gradient(145deg,#eef7f7,#f2effb)!important;border:1px solid #dbe7ed!important;border-radius:18px!important;padding:16px!important}
+.lab-mode-row{display:flex;gap:10px;flex-wrap:wrap}
+.lab-mode-row button{border-radius:14px!important;padding:10px 16px!important;background:linear-gradient(#fff,#f0f3f8)!important;border:1px solid #dbe3e9!important;box-shadow:0 4px 0 #d4dce2!important;color:#35576b!important;font-weight:800}
+.lab-mode-row button.active{background:linear-gradient(#6e9fce,#477db3)!important;color:white!important;border-color:#477db3!important;box-shadow:0 4px 0 #315b86!important}
+.lab-workspace{display:grid;grid-template-columns:minmax(280px,.86fr) minmax(0,1.14fr);gap:22px}
+.lab-left-stack,.lab-right-stack{display:flex;flex-direction:column;gap:15px}
+.lab-section-card{padding:18px;border-radius:21px;background:linear-gradient(145deg,#fff,#f3f7f7);border:1px solid #e1e9e9;box-shadow:0 5px 0 #dce5e5,0 12px 20px rgba(34,65,77,.06)}
+.lab-section-card h3{margin:0 0 12px}
+.instrument-caption{font-size:11px;color:#61777b;text-align:center;margin-top:5px;font-weight:700}
+.tool-parts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:15px}
+.part-card{padding:12px;border-radius:15px;background:linear-gradient(145deg,#fff,#f2f6fa);border:1px solid #dfe7eb;box-shadow:0 3px 0 #dce4e8}
+.part-card b{display:block;font-size:12px;color:#284e63;margin-bottom:4px}
+.part-card span{font-size:11px;line-height:1.55;color:#667980}
+.tool-info-banner{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:18px;background:linear-gradient(110deg,#e7f4ef,#edf1fb,#fff1eb);border:1px solid #e0e8e7}
+.tool-info-banner .banner-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#fff;box-shadow:0 4px 0 #dce5e4;font-size:23px}
+@media(max-width:850px){.lab-workspace{grid-template-columns:1fr}.tool-parts-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.tool-parts-grid{grid-template-columns:1fr}}
+
+.quiz-inline-options{display:flex;gap:9px;flex-wrap:wrap}.quiz-inline-options button{font-size:11px}
+
+/* WidyMeasure visual refresh: layered, tactile 3D cards */
+.panel,.lab-section-card,.measure-zone,.tool-guide-content,.challenge-side,.question-card{
+ border:1px solid rgba(255,255,255,.96)!important;
+ box-shadow:0 5px 0 rgba(65,91,111,.10),0 16px 30px rgba(38,65,81,.13),inset 0 1px 0 #fff!important;
+}
+.panel{background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(244,248,250,.94))!important;border-radius:24px!important}
+.lab-section-card{background:linear-gradient(145deg,#fff 0%,#f5f7ff 58%,#eef8fa 100%)!important;border-radius:22px!important;padding:18px!important;position:relative}
+.lab-section-card:before{content:"";position:absolute;inset:0 0 auto;height:6px;border-radius:22px 22px 0 0;background:linear-gradient(90deg,#28b8d2,#8574d6,#f2b94b,#ef8a65)}
+.measure-zone{background:linear-gradient(145deg,rgba(247,252,250,.97),rgba(232,244,242,.96))!important;border:2px dashed #91b8b6!important;border-radius:22px!important;box-shadow:inset 0 2px 10px rgba(43,88,94,.08),0 7px 0 rgba(44,89,96,.10)!important}
+.tool-choice,.object-card,.sample-pill,.lab-mode-row button,.guide-fact,.part-card,.guide-callout{
+ border:1px solid rgba(255,255,255,.98)!important;
+ box-shadow:0 4px 0 rgba(49,79,100,.14),0 9px 18px rgba(40,66,89,.10),inset 0 1px 0 #fff!important;
+ transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+.tool-choice{background:linear-gradient(145deg,#fff,#eaf5ff)!important;border-radius:20px!important}
+.tool-choice:nth-child(2){background:linear-gradient(145deg,#fff,#f2edff)!important}
+.tool-choice:nth-child(3){background:linear-gradient(145deg,#fff,#fff0e9)!important}
+.tool-choice:hover,.object-card:hover,.sample-pill:hover{transform:translateY(-3px);filter:saturate(1.08)}
+.tool-choice.active,.object-card.active,.sample-pill.active{transform:translateY(-2px);box-shadow:0 6px 0 rgba(48,112,83,.28),0 12px 20px rgba(40,90,75,.13)!important;border:2px solid #53a985!important}
+.object-card{background:linear-gradient(145deg,#fff,#f1f8f7)!important;border-radius:18px!important}
+.object-card:nth-child(3n+2){background:linear-gradient(145deg,#fff,#f2efff)!important}
+.object-card:nth-child(3n){background:linear-gradient(145deg,#fff,#fff3e9)!important}
+.sample-pill{background:linear-gradient(145deg,#fff,#f4f6ff)!important;border-radius:999px!important}
+.lab-mode-row button{background:linear-gradient(145deg,#fff,#f1f4ff)!important;border-radius:14px!important;padding:11px 17px!important;font-weight:800!important}
+.lab-mode-row button.active{background:linear-gradient(145deg,#b8f1e5,#72c9c4)!important;color:#164d56!important;box-shadow:0 4px 0 #398d8b,0 9px 16px #398d8b22!important}
+.guide-fact{background:linear-gradient(145deg,#fff,#eef7ff)!important;border-radius:16px!important;padding:13px!important}
+.guide-fact:nth-child(3n+2){background:linear-gradient(145deg,#fff,#f3edff)!important}
+.guide-fact:nth-child(3n){background:linear-gradient(145deg,#fff,#fff2e8)!important}
+.part-card{background:linear-gradient(145deg,#fff,#f6f2ff)!important;border-radius:15px!important;padding:13px!important}
+.guide-callout{background:linear-gradient(145deg,#fff3c9,#ffe29c)!important;border-radius:18px!important;padding:16px!important}
+.btn3d{filter:drop-shadow(0 3px 0 rgba(28,53,68,.08))}
+.instrument-visual{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(230,243,247,.82));border-radius:20px;padding:14px;box-shadow:inset 0 2px 8px rgba(34,70,82,.08),0 5px 0 rgba(50,85,99,.08)}
+.tool-guide-content{background:linear-gradient(145deg,#fff,#f4f6ff)!important;border-radius:22px;padding:22px!important}
+.tool-guide-content h3{font-size:25px}
+.tool-guide-content .instruction{line-height:1.85}
+.tool-parts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tool-parts-grid .part-card{min-height:100px}
+.tool-guide-content .guide-steps{background:linear-gradient(145deg,#e9f9f4,#e2efff);border:1px solid #cce5e5;border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 5px 0 #b9d5d5}
+@media(max-width:700px){.tool-parts-grid{grid-template-columns:1fr}}
+
+
+.tool-info-intro{background:linear-gradient(120deg,#e4f7f5,#e9e8ff 55%,#fff0dc);border-radius:18px;padding:14px 17px;box-shadow:0 5px 0 #cbd8e4;margin-bottom:12px}
+.tool-info-chip{display:inline-block;background:linear-gradient(90deg,#277eae,#7866bd);color:white;border-radius:999px;padding:6px 11px;font-size:9px;font-weight:900;letter-spacing:1px}
+.guide-section-title{font-size:12px;color:#315f69;letter-spacing:.5px;margin:18px 0 10px}
+.guide-reading-note{margin-top:14px;border-radius:16px;padding:14px 16px;background:linear-gradient(145deg,#fff0d5,#ffe3c1);box-shadow:0 5px 0 #e5c39a}
+.guide-reading-note b{color:#8c5425;font-size:12px}.guide-reading-note p{margin:5px 0 0;font-size:11px;line-height:1.7;color:#6d6255}
+
+/* Premium mobile-app typography */
+h1,h2,h3,h4,.brand,.page-heading h2,.home h1,.explore-head h2,.activity-card h3,.card-number,.section-kicker,.btn3d,.tool-choice b,.object-card b,.challenge-side h3,.question-card h3{font-family:'Outfit','Plus Jakarta Sans',sans-serif;letter-spacing:-.025em}
+body,p,li,small,input,select,textarea,td,th{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+p,.instruction,.home-lead,.page-heading p{line-height:1.75;letter-spacing:-.01em}
+.page-heading h2{font-weight:800;letter-spacing:-.04em}
+.count-learning-panel{padding:clamp(18px,3vw,34px)!important;background:linear-gradient(145deg,#fff,#f2f7ff 55%,#f9f2ff)!important}
+.count-intro{max-width:980px;margin:auto}.count-intro-top,.count-quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.count-tag{display:inline-flex;background:linear-gradient(100deg,#287eac,#776ac1);color:#fff;padding:8px 13px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:1px}
+.count-illustration{font-size:38px;filter:drop-shadow(0 5px 4px #38536a22)}
+.count-intro h3{font-size:clamp(25px,3.5vw,36px);color:#183f4e;margin:16px 0 8px;letter-spacing:-1.2px}
+.count-lead{max-width:850px;color:#607581;font-size:14px;line-height:1.85}
+.count-definition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
+.count-definition{border-radius:22px;padding:22px 23px 20px;border:1px solid #fff;box-shadow:0 6px 0 rgba(42,70,95,.13),0 15px 26px rgba(42,70,95,.10)}
+.count-definition-blue{background:linear-gradient(145deg,#f4fbff,#dcefff)}.count-definition-violet{background:linear-gradient(145deg,#fff8ff,#e9e2ff)}
+.count-definition-icon{font-size:34px;margin-bottom:10px}.count-mini-label{font-size:9px;font-weight:900;letter-spacing:1.4px;color:#597d91}
+.count-definition h4{font-size:24px;margin:5px 0 8px;color:#214b61}.count-definition p{font-size:12px;line-height:1.85;color:#526b7a;margin:0}
+.count-example{margin-top:16px;border-radius:14px;background:#ffffffb8;padding:12px 14px;display:grid;gap:4px}
+.count-example b{font-size:10px;color:#315e78}.count-example span{font-size:11px;color:#607582;line-height:1.65}
+.count-reminder{border-left:5px solid #e7ad43;background:linear-gradient(100deg,#fff4d5,#fff9eb);border-radius:13px;padding:14px 16px;color:#69572e;font-size:12px;line-height:1.75;margin:16px 0 20px}
+#countProgress{font-size:10px;font-weight:900;letter-spacing:1px;color:#5b7890}
+@media(max-width:700px){.count-definition-grid{grid-template-columns:1fr}.count-definition{padding:19px}}
+
+
+/* 3D animated feature illustrations */
+.feature-grid{align-items:stretch;gap:20px}
+.feature-card{min-height:370px;padding:0 20px 22px;transform-style:preserve-3d;perspective:900px}
+.feature-card .card-illustration{height:174px;margin:0 -20px 15px;isolation:isolate}
+.feature-card .card-illustration:after{width:205px;height:130px;border:1px solid #ffffffa8;border-radius:50%;transform:rotate(-15deg);animation:orbitSpin 18s linear infinite}
+.feature-illustration{background-image:radial-gradient(circle at 50% 45%,#ffffffa8 0 2px,transparent 3px),linear-gradient(135deg,rgba(255,255,255,.12),transparent 45%)}
+.feature-object{width:min(86%,245px);height:150px;overflow:visible;z-index:2;filter:drop-shadow(0 13px 8px rgba(35,54,78,.2));transform-style:preserve-3d;animation:objectFloat 4.8s ease-in-out infinite;transition:transform .35s,filter .35s}
+.feature-card:nth-child(2) .feature-object{animation-delay:-1.1s}
+.feature-card:nth-child(3) .feature-object{animation-delay:-2.2s}
+.feature-card:nth-child(4) .feature-object{animation-delay:-3.1s}
+.feature-card:hover .feature-object{animation-play-state:paused;transform:translateY(-8px) rotateY(-14deg) rotateX(8deg) scale(1.12);filter:drop-shadow(0 19px 11px rgba(35,54,78,.28))}
+.feature-card:hover{transform:translateY(-9px) rotateX(1.5deg);box-shadow:0 12px 0 #c2d9cf,0 23px 36px rgba(25,63,84,.2)}
+.orbit{position:absolute;z-index:1;border-radius:50%;border:2px solid #ffffff9c;pointer-events:none}
+.orbit-one{width:170px;height:54px;transform:rotate(-18deg);animation:orbitSpin 8s linear infinite}
+.orbit-two{width:140px;height:42px;transform:rotate(35deg);border-style:dashed;opacity:.7;animation:orbitSpin 12s linear infinite reverse}
+.spark{position:absolute;z-index:3;color:#fff;font-size:22px;text-shadow:0 2px 8px #6c6c8a66;animation:sparkPulse 2.8s ease-in-out infinite}
+.spark-one{top:24px;right:22%;}.spark-two{bottom:23px;left:20%;animation-delay:-1.4s}
+@keyframes objectFloat{0%,100%{transform:translateY(2px) rotateZ(-2deg)}50%{transform:translateY(-10px) rotateZ(2deg)}}
+@keyframes orbitSpin{from{rotate:0deg}to{rotate:360deg}}
+@keyframes sparkPulse{0%,100%{opacity:.45;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(22deg)}}
+.activity-card h3{font-size:clamp(19px,1.5vw,23px);line-height:1.2;margin:3px 0 9px}
+.activity-card p{font-size:clamp(13px,1vw,15px);line-height:1.65;margin:0 0 18px}
+.card-number{font-size:11px;letter-spacing:1.4px}
+.activity-card .btn3d{font-size:14px;padding:12px 14px}
+.explore-head p{font-size:15px;line-height:1.7}
+.explore-head .mini{font-size:11px}
+@media(max-width:1100px){.activity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-card{min-height:355px}}
+@media(max-width:600px){.activity-grid{grid-template-columns:1fr}.feature-card{min-height:0}.feature-card .card-illustration{height:160px}.feature-object{height:140px}.activity-card h3{font-size:22px}.activity-card p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.feature-object,.orbit,.spark,.feature-card .card-illustration:after{animation:none!important;transition:none!important}}
+
+
+/* Background-rich 3D feature artwork */
+.feature-card .card-illustration.image-feature{height:190px;margin:0 -20px 15px;display:grid;place-items:center;isolation:isolate;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.8)}
+.feature-card.yellow .image-feature{background:radial-gradient(ellipse at 32% 45%,#fff8df 0%,#ffe5a0 54%,#f7c86e 100%)}
+.feature-card.green .image-feature{background:radial-gradient(ellipse at 34% 45%,#f2fff1 0%,#c9f1d2 54%,#84d9a5 100%)}
+.feature-card.blue .image-feature{background:radial-gradient(ellipse at 32% 45%,#f0fbff 0%,#c4eaff 55%,#79c6ef 100%)}
+.feature-card.purple .image-feature{background:radial-gradient(ellipse at 32% 45%,#fff4ff 0%,#e9d6ff 55%,#c4a3f3 100%)}
+.feature-photo{width:100%;height:100%;object-fit:cover;object-position:center;position:relative;z-index:1;mix-blend-mode:multiply;filter:drop-shadow(0 12px 8px rgba(37,54,80,.18));animation:featureImageFloat 5s ease-in-out infinite;transition:transform .35s,filter .35s}
+.feature-card:nth-child(2) .feature-photo{animation-delay:-1.1s}.feature-card:nth-child(3) .feature-photo{animation-delay:-2.1s}.feature-card:nth-child(4) .feature-photo{animation-delay:-3.2s}
+.image-glow{position:absolute;z-index:0;width:74%;height:70%;border-radius:50%;background:#ffffff85;filter:blur(18px);animation:glowPulse 4s ease-in-out infinite}
+.image-spark{position:absolute;z-index:2;color:#fff;font-size:25px;text-shadow:0 2px 8px #6d6b9b88;animation:sparkPulse 2.6s ease-in-out infinite}
+.image-spark.spark-a{top:17px;right:15%}.image-spark.spark-b{bottom:20px;left:12%;animation-delay:-1.2s}
+.feature-card:hover .feature-photo{animation-play-state:paused;transform:scale(1.09) translateY(-4px) rotate(-1deg);filter:drop-shadow(0 17px 12px rgba(37,54,80,.25))}
+@keyframes featureImageFloat{0%,100%{transform:translateY(2px) scale(1)}50%{transform:translateY(-7px) scale(1.025)}}
+@keyframes glowPulse{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:.9;transform:scale(1.08)}}
+@media(max-width:600px){.feature-card .card-illustration.image-feature{height:180px}}
+
+</style>
+<style>
+.tool-guide-content{background:linear-gradient(145deg,#fffef8,#f0f7ed);border:1px solid #dce8d9;border-radius:20px;padding:20px;box-shadow:0 8px 20px #315a3910}
+.section-kicker{font-size:10px;letter-spacing:1.4px;font-weight:950;color:#63856a}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0}
+.guide-fact{background:#fff;border:1px solid #e2eadf;border-radius:13px;padding:11px}
+.guide-fact b{display:block;color:#285b43;font-size:12px;margin-bottom:4px}
+.guide-fact span{font-size:12px;line-height:1.5;color:#62716a}
+.guide-callout{background:#fff5d8;border:1px solid #efdfaa;border-radius:14px;padding:13px;color:#66562d;font-size:13px;line-height:1.6;margin:12px 0}
+.guide-steps{background:#edf5eb;border-radius:14px;padding:14px;margin-top:12px}
+.guide-steps h4{margin:0 0 8px;color:#285b43}.guide-steps ol{margin:0;padding-left:19px;color:#52665b;font-size:12px;line-height:1.8}
+.lab-reading-control{margin:12px auto 4px;max-width:520px;padding:12px 14px;background:#fffdf4;border:1px solid #dce7d8;border-radius:14px;text-align:left}
+.lab-reading-control label{font-size:12px;font-weight:900;color:#285b43;display:flex;justify-content:space-between;gap:10px}
+.lab-reading-control input{width:100%;accent-color:#27834d;margin:10px 0 4px}.lab-reading-control small{font-size:11px;color:#6c7b70;line-height:1.5}
+.lab-mode-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.lab-mode-row button{border:1px solid #d9e5d6;background:#fff;border-radius:12px;padding:9px 13px;font-weight:850;color:#315d47}
+.lab-mode-row button.active{background:#e3f2df;border-color:#70a77c;box-shadow:inset 0 -3px #70a77c}
+@media(max-width:760px){.guide-grid{grid-template-columns:1fr}.tool-guide-content{padding:15px}}
+
+/* WidyMeasure Lab visual refresh */
+:root{--coral:#e77d68;--violet:#8072c6;--teal:#3f9b9a;--sky:#68a9d4;--rose:#d9789c;--lime:#a7b94d}
+.content-screen{background:linear-gradient(135deg,rgba(248,249,242,.24),rgba(234,243,245,.20))}
+.panel{border:1px solid rgba(255,255,255,.95)!important;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(247,250,246,.92))!important;box-shadow:0 12px 0 rgba(40,73,82,.055),0 20px 38px rgba(34,65,77,.11),inset 0 1px 0 #fff!important;border-radius:24px!important}
+.tool-choice{background:linear-gradient(145deg,#fff,#f0f6f3)!important;border:1px solid #dce7e5!important;box-shadow:0 5px 0 #cbd8d7,0 10px 18px rgba(38,70,83,.10)!important;border-radius:22px!important;transition:.18s!important}
+.tool-choice:nth-child(2){background:linear-gradient(145deg,#fff,#f0f3fb)!important}
+.tool-choice:nth-child(3){background:linear-gradient(145deg,#fff,#fff2ed)!important}
+.tool-choice:hover,.object-card:hover{transform:translateY(-4px);filter:saturate(1.08)}
+.tool-choice.active{border:2px solid #399b86!important;background:linear-gradient(145deg,#e7f7ef,#dceff2)!important;box-shadow:0 5px 0 #5b9d8b,0 12px 20px rgba(32,111,89,.16)!important}
+.object-card{background:linear-gradient(145deg,#fff,#f1f6f7)!important;border:1px solid #dce6e8!important;border-radius:19px!important;box-shadow:0 5px 0 #d3dfe0,0 10px 16px rgba(34,65,77,.08)!important;transition:.18s!important}
+.object-card:nth-child(3n+2){background:linear-gradient(145deg,#fff,#f4f0fc)!important}
+.object-card:nth-child(3n){background:linear-gradient(145deg,#fff,#fff3ed)!important}
+.object-card.active{border:2px solid #398e79!important;background:linear-gradient(145deg,#e7f6ec,#e8f2fc)!important;box-shadow:0 5px 0 #6da58f,0 12px 20px rgba(32,111,89,.15)!important}
+.sample-pill{border:1px solid #dce5e7!important;background:linear-gradient(#fff,#f1f4f7)!important;box-shadow:0 3px 0 #d8e0e2!important}
+.sample-pill:nth-child(2n){background:linear-gradient(#fff,#f1edfb)!important}
+.sample-pill.active{background:linear-gradient(#e7f5ed,#dcefeb)!important;border-color:#5b9d8b!important}
+.measure-zone{background:linear-gradient(145deg,rgba(239,248,245,.97),rgba(246,242,231,.96))!important;border:2px dashed #91b6b4!important;box-shadow:inset 0 2px 12px rgba(38,77,84,.08),0 9px 20px rgba(42,77,84,.08)!important;border-radius:24px!important}
+.readout{background:linear-gradient(145deg,#123b54,#205c70)!important;box-shadow:inset 0 2px 8px rgba(255,255,255,.13),0 7px 0 #0b2c40,0 14px 22px rgba(22,55,71,.22)!important}
+.guide-fact{background:linear-gradient(145deg,#fff,#f1f6fa)!important;border:1px solid #e1e9ed!important;border-radius:17px!important;box-shadow:0 4px 0 #dce6e9,0 8px 14px rgba(39,73,85,.06)!important;padding:13px!important}
+.guide-fact:nth-child(3n+2){background:linear-gradient(145deg,#fff,#f4effb)!important}
+.guide-fact:nth-child(3n){background:linear-gradient(145deg,#fff,#fff1ed)!important}
+.guide-callout{border-left:5px solid var(--coral)!important;background:linear-gradient(110deg,#fff0e9,#fff8e8)!important;border-radius:15px!important;padding:15px!important}
+.guide-steps{background:linear-gradient(145deg,#eef7f7,#f2effb)!important;border:1px solid #dbe7ed!important;border-radius:18px!important;padding:16px!important}
+.lab-mode-row{display:flex;gap:10px;flex-wrap:wrap}
+.lab-mode-row button{border-radius:14px!important;padding:10px 16px!important;background:linear-gradient(#fff,#f0f3f8)!important;border:1px solid #dbe3e9!important;box-shadow:0 4px 0 #d4dce2!important;color:#35576b!important;font-weight:800}
+.lab-mode-row button.active{background:linear-gradient(#6e9fce,#477db3)!important;color:white!important;border-color:#477db3!important;box-shadow:0 4px 0 #315b86!important}
+.lab-workspace{display:grid;grid-template-columns:minmax(280px,.86fr) minmax(0,1.14fr);gap:22px}
+.lab-left-stack,.lab-right-stack{display:flex;flex-direction:column;gap:15px}
+.lab-section-card{padding:18px;border-radius:21px;background:linear-gradient(145deg,#fff,#f3f7f7);border:1px solid #e1e9e9;box-shadow:0 5px 0 #dce5e5,0 12px 20px rgba(34,65,77,.06)}
+.lab-section-card h3{margin:0 0 12px}
+.instrument-caption{font-size:11px;color:#61777b;text-align:center;margin-top:5px;font-weight:700}
+.tool-parts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:15px}
+.part-card{padding:12px;border-radius:15px;background:linear-gradient(145deg,#fff,#f2f6fa);border:1px solid #dfe7eb;box-shadow:0 3px 0 #dce4e8}
+.part-card b{display:block;font-size:12px;color:#284e63;margin-bottom:4px}
+.part-card span{font-size:11px;line-height:1.55;color:#667980}
+.tool-info-banner{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:18px;background:linear-gradient(110deg,#e7f4ef,#edf1fb,#fff1eb);border:1px solid #e0e8e7}
+.tool-info-banner .banner-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#fff;box-shadow:0 4px 0 #dce5e4;font-size:23px}
+@media(max-width:850px){.lab-workspace{grid-template-columns:1fr}.tool-parts-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.tool-parts-grid{grid-template-columns:1fr}}
+
+.quiz-inline-options{display:flex;gap:9px;flex-wrap:wrap}.quiz-inline-options button{font-size:11px}
+
+/* WidyMeasure visual refresh: layered, tactile 3D cards */
+.panel,.lab-section-card,.measure-zone,.tool-guide-content,.challenge-side,.question-card{
+ border:1px solid rgba(255,255,255,.96)!important;
+ box-shadow:0 5px 0 rgba(65,91,111,.10),0 16px 30px rgba(38,65,81,.13),inset 0 1px 0 #fff!important;
+}
+.panel{background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(244,248,250,.94))!important;border-radius:24px!important}
+.lab-section-card{background:linear-gradient(145deg,#fff 0%,#f5f7ff 58%,#eef8fa 100%)!important;border-radius:22px!important;padding:18px!important;position:relative}
+.lab-section-card:before{content:"";position:absolute;inset:0 0 auto;height:6px;border-radius:22px 22px 0 0;background:linear-gradient(90deg,#28b8d2,#8574d6,#f2b94b,#ef8a65)}
+.measure-zone{background:linear-gradient(145deg,rgba(247,252,250,.97),rgba(232,244,242,.96))!important;border:2px dashed #91b8b6!important;border-radius:22px!important;box-shadow:inset 0 2px 10px rgba(43,88,94,.08),0 7px 0 rgba(44,89,96,.10)!important}
+.tool-choice,.object-card,.sample-pill,.lab-mode-row button,.guide-fact,.part-card,.guide-callout{
+ border:1px solid rgba(255,255,255,.98)!important;
+ box-shadow:0 4px 0 rgba(49,79,100,.14),0 9px 18px rgba(40,66,89,.10),inset 0 1px 0 #fff!important;
+ transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+.tool-choice{background:linear-gradient(145deg,#fff,#eaf5ff)!important;border-radius:20px!important}
+.tool-choice:nth-child(2){background:linear-gradient(145deg,#fff,#f2edff)!important}
+.tool-choice:nth-child(3){background:linear-gradient(145deg,#fff,#fff0e9)!important}
+.tool-choice:hover,.object-card:hover,.sample-pill:hover{transform:translateY(-3px);filter:saturate(1.08)}
+.tool-choice.active,.object-card.active,.sample-pill.active{transform:translateY(-2px);box-shadow:0 6px 0 rgba(48,112,83,.28),0 12px 20px rgba(40,90,75,.13)!important;border:2px solid #53a985!important}
+.object-card{background:linear-gradient(145deg,#fff,#f1f8f7)!important;border-radius:18px!important}
+.object-card:nth-child(3n+2){background:linear-gradient(145deg,#fff,#f2efff)!important}
+.object-card:nth-child(3n){background:linear-gradient(145deg,#fff,#fff3e9)!important}
+.sample-pill{background:linear-gradient(145deg,#fff,#f4f6ff)!important;border-radius:999px!important}
+.lab-mode-row button{background:linear-gradient(145deg,#fff,#f1f4ff)!important;border-radius:14px!important;padding:11px 17px!important;font-weight:800!important}
+.lab-mode-row button.active{background:linear-gradient(145deg,#b8f1e5,#72c9c4)!important;color:#164d56!important;box-shadow:0 4px 0 #398d8b,0 9px 16px #398d8b22!important}
+.guide-fact{background:linear-gradient(145deg,#fff,#eef7ff)!important;border-radius:16px!important;padding:13px!important}
+.guide-fact:nth-child(3n+2){background:linear-gradient(145deg,#fff,#f3edff)!important}
+.guide-fact:nth-child(3n){background:linear-gradient(145deg,#fff,#fff2e8)!important}
+.part-card{background:linear-gradient(145deg,#fff,#f6f2ff)!important;border-radius:15px!important;padding:13px!important}
+.guide-callout{background:linear-gradient(145deg,#fff3c9,#ffe29c)!important;border-radius:18px!important;padding:16px!important}
+.btn3d{filter:drop-shadow(0 3px 0 rgba(28,53,68,.08))}
+.instrument-visual{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(230,243,247,.82));border-radius:20px;padding:14px;box-shadow:inset 0 2px 8px rgba(34,70,82,.08),0 5px 0 rgba(50,85,99,.08)}
+.tool-guide-content{background:linear-gradient(145deg,#fff,#f4f6ff)!important;border-radius:22px;padding:22px!important}
+.tool-guide-content h3{font-size:25px}
+.tool-guide-content .instruction{line-height:1.85}
+.tool-parts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tool-parts-grid .part-card{min-height:100px}
+.tool-guide-content .guide-steps{background:linear-gradient(145deg,#e9f9f4,#e2efff);border:1px solid #cce5e5;border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 5px 0 #b9d5d5}
+@media(max-width:700px){.tool-parts-grid{grid-template-columns:1fr}}
+
+
+.tool-info-intro{background:linear-gradient(120deg,#e4f7f5,#e9e8ff 55%,#fff0dc);border-radius:18px;padding:14px 17px;box-shadow:0 5px 0 #cbd8e4;margin-bottom:12px}
+.tool-info-chip{display:inline-block;background:linear-gradient(90deg,#277eae,#7866bd);color:white;border-radius:999px;padding:6px 11px;font-size:9px;font-weight:900;letter-spacing:1px}
+.guide-section-title{font-size:12px;color:#315f69;letter-spacing:.5px;margin:18px 0 10px}
+.guide-reading-note{margin-top:14px;border-radius:16px;padding:14px 16px;background:linear-gradient(145deg,#fff0d5,#ffe3c1);box-shadow:0 5px 0 #e5c39a}
+.guide-reading-note b{color:#8c5425;font-size:12px}.guide-reading-note p{margin:5px 0 0;font-size:11px;line-height:1.7;color:#6d6255}
+
+/* Premium mobile-app typography */
+h1,h2,h3,h4,.brand,.page-heading h2,.home h1,.explore-head h2,.activity-card h3,.card-number,.section-kicker,.btn3d,.tool-choice b,.object-card b,.challenge-side h3,.question-card h3{font-family:'Outfit','Plus Jakarta Sans',sans-serif;letter-spacing:-.025em}
+body,p,li,small,input,select,textarea,td,th{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+p,.instruction,.home-lead,.page-heading p{line-height:1.75;letter-spacing:-.01em}
+.page-heading h2{font-weight:800;letter-spacing:-.04em}
+.count-learning-panel{padding:clamp(18px,3vw,34px)!important;background:linear-gradient(145deg,#fff,#f2f7ff 55%,#f9f2ff)!important}
+.count-intro{max-width:980px;margin:auto}.count-intro-top,.count-quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.count-tag{display:inline-flex;background:linear-gradient(100deg,#287eac,#776ac1);color:#fff;padding:8px 13px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:1px}
+.count-illustration{font-size:38px;filter:drop-shadow(0 5px 4px #38536a22)}
+.count-intro h3{font-size:clamp(25px,3.5vw,36px);color:#183f4e;margin:16px 0 8px;letter-spacing:-1.2px}
+.count-lead{max-width:850px;color:#607581;font-size:14px;line-height:1.85}
+.count-definition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
+.count-definition{border-radius:22px;padding:22px 23px 20px;border:1px solid #fff;box-shadow:0 6px 0 rgba(42,70,95,.13),0 15px 26px rgba(42,70,95,.10)}
+.count-definition-blue{background:linear-gradient(145deg,#f4fbff,#dcefff)}.count-definition-violet{background:linear-gradient(145deg,#fff8ff,#e9e2ff)}
+.count-definition-icon{font-size:34px;margin-bottom:10px}.count-mini-label{font-size:9px;font-weight:900;letter-spacing:1.4px;color:#597d91}
+.count-definition h4{font-size:24px;margin:5px 0 8px;color:#214b61}.count-definition p{font-size:12px;line-height:1.85;color:#526b7a;margin:0}
+.count-example{margin-top:16px;border-radius:14px;background:#ffffffb8;padding:12px 14px;display:grid;gap:4px}
+.count-example b{font-size:10px;color:#315e78}.count-example span{font-size:11px;color:#607582;line-height:1.65}
+.count-reminder{border-left:5px solid #e7ad43;background:linear-gradient(100deg,#fff4d5,#fff9eb);border-radius:13px;padding:14px 16px;color:#69572e;font-size:12px;line-height:1.75;margin:16px 0 20px}
+#countProgress{font-size:10px;font-weight:900;letter-spacing:1px;color:#5b7890}
+@media(max-width:700px){.count-definition-grid{grid-template-columns:1fr}.count-definition{padding:19px}}
+
+
+/* 3D animated feature illustrations */
+.feature-grid{align-items:stretch;gap:20px}
+.feature-card{min-height:370px;padding:0 20px 22px;transform-style:preserve-3d;perspective:900px}
+.feature-card .card-illustration{height:174px;margin:0 -20px 15px;isolation:isolate}
+.feature-card .card-illustration:after{width:205px;height:130px;border:1px solid #ffffffa8;border-radius:50%;transform:rotate(-15deg);animation:orbitSpin 18s linear infinite}
+.feature-illustration{background-image:radial-gradient(circle at 50% 45%,#ffffffa8 0 2px,transparent 3px),linear-gradient(135deg,rgba(255,255,255,.12),transparent 45%)}
+.feature-object{width:min(86%,245px);height:150px;overflow:visible;z-index:2;filter:drop-shadow(0 13px 8px rgba(35,54,78,.2));transform-style:preserve-3d;animation:objectFloat 4.8s ease-in-out infinite;transition:transform .35s,filter .35s}
+.feature-card:nth-child(2) .feature-object{animation-delay:-1.1s}
+.feature-card:nth-child(3) .feature-object{animation-delay:-2.2s}
+.feature-card:nth-child(4) .feature-object{animation-delay:-3.1s}
+.feature-card:hover .feature-object{animation-play-state:paused;transform:translateY(-8px) rotateY(-14deg) rotateX(8deg) scale(1.12);filter:drop-shadow(0 19px 11px rgba(35,54,78,.28))}
+.feature-card:hover{transform:translateY(-9px) rotateX(1.5deg);box-shadow:0 12px 0 #c2d9cf,0 23px 36px rgba(25,63,84,.2)}
+.orbit{position:absolute;z-index:1;border-radius:50%;border:2px solid #ffffff9c;pointer-events:none}
+.orbit-one{width:170px;height:54px;transform:rotate(-18deg);animation:orbitSpin 8s linear infinite}
+.orbit-two{width:140px;height:42px;transform:rotate(35deg);border-style:dashed;opacity:.7;animation:orbitSpin 12s linear infinite reverse}
+.spark{position:absolute;z-index:3;color:#fff;font-size:22px;text-shadow:0 2px 8px #6c6c8a66;animation:sparkPulse 2.8s ease-in-out infinite}
+.spark-one{top:24px;right:22%;}.spark-two{bottom:23px;left:20%;animation-delay:-1.4s}
+@keyframes objectFloat{0%,100%{transform:translateY(2px) rotateZ(-2deg)}50%{transform:translateY(-10px) rotateZ(2deg)}}
+@keyframes orbitSpin{from{rotate:0deg}to{rotate:360deg}}
+@keyframes sparkPulse{0%,100%{opacity:.45;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(22deg)}}
+.activity-card h3{font-size:clamp(19px,1.5vw,23px);line-height:1.2;margin:3px 0 9px}
+.activity-card p{font-size:clamp(13px,1vw,15px);line-height:1.65;margin:0 0 18px}
+.card-number{font-size:11px;letter-spacing:1.4px}
+.activity-card .btn3d{font-size:14px;padding:12px 14px}
+.explore-head p{font-size:15px;line-height:1.7}
+.explore-head .mini{font-size:11px}
+@media(max-width:1100px){.activity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-card{min-height:355px}}
+@media(max-width:600px){.activity-grid{grid-template-columns:1fr}.feature-card{min-height:0}.feature-card .card-illustration{height:160px}.feature-object{height:140px}.activity-card h3{font-size:22px}.activity-card p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.feature-object,.orbit,.spark,.feature-card .card-illustration:after{animation:none!important;transition:none!important}}
+
+
+/* Background-rich 3D feature artwork */
+.feature-card .card-illustration.image-feature{height:190px;margin:0 -20px 15px;display:grid;place-items:center;isolation:isolate;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.8)}
+.feature-card.yellow .image-feature{background:radial-gradient(ellipse at 32% 45%,#fff8df 0%,#ffe5a0 54%,#f7c86e 100%)}
+.feature-card.green .image-feature{background:radial-gradient(ellipse at 34% 45%,#f2fff1 0%,#c9f1d2 54%,#84d9a5 100%)}
+.feature-card.blue .image-feature{background:radial-gradient(ellipse at 32% 45%,#f0fbff 0%,#c4eaff 55%,#79c6ef 100%)}
+.feature-card.purple .image-feature{background:radial-gradient(ellipse at 32% 45%,#fff4ff 0%,#e9d6ff 55%,#c4a3f3 100%)}
+.feature-photo{width:100%;height:100%;object-fit:cover;object-position:center;position:relative;z-index:1;mix-blend-mode:multiply;filter:drop-shadow(0 12px 8px rgba(37,54,80,.18));animation:featureImageFloat 5s ease-in-out infinite;transition:transform .35s,filter .35s}
+.feature-card:nth-child(2) .feature-photo{animation-delay:-1.1s}.feature-card:nth-child(3) .feature-photo{animation-delay:-2.1s}.feature-card:nth-child(4) .feature-photo{animation-delay:-3.2s}
+.image-glow{position:absolute;z-index:0;width:74%;height:70%;border-radius:50%;background:#ffffff85;filter:blur(18px);animation:glowPulse 4s ease-in-out infinite}
+.image-spark{position:absolute;z-index:2;color:#fff;font-size:25px;text-shadow:0 2px 8px #6d6b9b88;animation:sparkPulse 2.6s ease-in-out infinite}
+.image-spark.spark-a{top:17px;right:15%}.image-spark.spark-b{bottom:20px;left:12%;animation-delay:-1.2s}
+.feature-card:hover .feature-photo{animation-play-state:paused;transform:scale(1.09) translateY(-4px) rotate(-1deg);filter:drop-shadow(0 17px 12px rgba(37,54,80,.25))}
+@keyframes featureImageFloat{0%,100%{transform:translateY(2px) scale(1)}50%{transform:translateY(-7px) scale(1.025)}}
+@keyframes glowPulse{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:.9;transform:scale(1.08)}}
+@media(max-width:600px){.feature-card .card-illustration.image-feature{height:180px}}
+
+</style></head>
+<body>
+<div class="screw-deco" style="top:19%;left:2%">⚙</div><div class="screw-deco" style="top:69%;right:2%;animation-direction:reverse">⚙</div>
+<header class="topbar"><div class="wrap nav">
+ <div class="brand"><span class="brand-icon">⚙</span>WidyMeasure Lab</div>
+ <div class="nav-right"><button class="btn3d green nav-home" onclick="goHome()">Beranda</button></div>
+</div></header>
+
+<main id="home" class="screen home">
+ <div class="wrap home-inner">
+  <div class="home-copy">
+   <span class="eyebrow">DIGITAL PRECISION MEASUREMENT WORKSHOP</span>
+   <h1>Jadilah Teknisi<br><span>yang Presisi!</span></h1>
+   <p class="home-lead">Masuki bengkel pemesinan virtual. Kenali alat ukur, periksa berbagai benda kerja, dan buktikan ketelitianmu sebelum komponen digunakan dalam perakitan mesin.</p>
+   <div class="home-fact"><b>TAHUKAH KAMU? · NIST (2020)</b><p>Ketidakpastian pengukuran dimensi dapat memengaruhi kualitas komponen, keselamatan, dan kinerja produk. Karena itu, pemilihan alat ukur perlu disesuaikan dengan kebutuhan pemeriksaan.</p></div>
+   <div class="home-actions"><button class="btn3d green" onclick="showScreen('explore')">Mulai Eksplorasi</button><button class="btn3d yellow" onclick="showHow()">Cara Eksplorasi</button></div>
+   <div class="home-note">KELAS XI SMK · TEKNIK PEMESINAN · BAGIAN I: KONSEP DASAR PENGUKURAN</div>
+  </div>
+  <div class="hero-art">
+   <span class="floating-tool gear">⚙</span><span class="floating-tool caliper">📏</span><span class="floating-tool bolt">🔩</span>
+   <img class="technician" src="assets/technician.webp" alt="Karakter teknisi junior WidyMeasure Lab">
+   <div class="hero-label">Teknisi Junior · Tim Pemeriksaan Dimensi</div>
+  </div>
+ </div>
+</main>
+
+<section id="explore" class="screen explore-screen hidden">
+ <div class="wrap">
+  <div class="backrow"><button class="btn3d cream" onclick="goHome()">Kembali ke Beranda</button></div>
+  <div class="explore-head"><span class="mini">WORKSHOP MISSION CENTER</span><h2><span class="plate-title">Pusat Eksplorasi</span></h2><p>Pilih aktivitas dan temukan pengalaman baru di bengkel pengukuran virtual.</p></div>
+  <div class="activity-grid feature-grid">
+   <article class="activity-card yellow feature-card"><div class="card-illustration feature-illustration image-feature">
+    <span class="image-glow"></span><img class="feature-photo" src="assets/count-measure.webp" alt="Ilustrasi 3D fitur count measure">
+    <span class="image-spark spark-a">✦</span><span class="image-spark spark-b">✧</span>
+   </div><span class="card-number">MISI 01</span><h3>Count or Measure</h3><p>Bedakan kegiatan membilang dan mengukur melalui benda-benda di bengkel.</p><button class="btn3d yellow" onclick="showScreen('count')">Mulai Aktivitas</button></article>
+
+   <article class="activity-card green feature-card"><div class="card-illustration feature-illustration image-feature">
+    <span class="image-glow"></span><img class="feature-photo" src="assets/tools-book.webp" alt="Ilustrasi 3D fitur tools book">
+    <span class="image-spark spark-a">✦</span><span class="image-spark spark-b">✧</span>
+   </div><span class="card-number">MISI 02</span><h3>Kenali Alat Ukur</h3><p>Pelajari fungsi, bagian, dan ketelitian mistar, jangka sorong, serta mikrometer.</p><button class="btn3d green" onclick="showScreen('tools')">Jelajahi Alat</button></article>
+
+   <article class="activity-card blue feature-card"><div class="card-illustration feature-illustration image-feature">
+    <span class="image-glow"></span><img class="feature-photo" src="assets/virtual-caliper.webp" alt="Ilustrasi 3D fitur virtual caliper">
+    <span class="image-spark spark-a">✦</span><span class="image-spark spark-b">✧</span>
+   </div><span class="card-number">MISI 03</span><h3>Virtual Measurement Lab</h3><p>Pilih benda kerja, pasangkan alat ukur, dan lakukan pengukuran virtual.</p><button class="btn3d" onclick="showScreen('lab')">Masuk Laboratorium</button></article>
+
+   <article class="activity-card purple feature-card"><div class="card-illustration feature-illustration image-feature">
+    <span class="image-glow"></span><img class="feature-photo" src="assets/precision-trophy.webp" alt="Ilustrasi 3D fitur precision trophy">
+    <span class="image-spark spark-a">✦</span><span class="image-spark spark-b">✧</span>
+   </div><span class="card-number">MISI 04</span><h3>Precision Challenge</h3><p>Selesaikan tantangan pemilihan alat dan pembacaan hasil pengukuran.</p><button class="btn3d purple" onclick="openChallenge()">Mulai Tantangan</button></article>
+  </div>
+  <div class="panel" style="margin-top:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div style="font-size:34px">🎯</div><div style="flex:1"><b style="color:#24576a">Misi Utama: Pemeriksaan Dimensi Benda Kerja</b><div class="instruction">Bantu tim bengkel memeriksa beberapa komponen dan menentukan alat ukur yang sesuai dengan kebutuhan pengukuran.</div></div></div>
+ </div>
+</section>
+
+<section id="count" class="screen content-screen hidden">
+ <div class="wrap">
+  <div class="backrow"><button class="btn3d cream" onclick="showScreen('explore')">Kembali ke Pusat Eksplorasi</button></div>
+  <div class="page-heading"><h2>Count or Measure</h2><p>Pahami perbedaan membilang dan mengukur sebelum menyelesaikan kasus di bengkel.</p></div>
+  <div class="panel count-learning-panel" style="margin-top:17px">
+   <div id="countIntro" class="count-intro">
+    <div class="count-intro-top"><span class="count-tag">KENALI KONSEPNYA</span><span class="count-illustration">🔩📏</span></div>
+    <h3>Apa bedanya membilang dan mengukur?</h3>
+    <p class="count-lead">Dalam pekerjaan teknik, ada tugas yang meminta kita mengetahui <b>berapa banyak benda</b> dan ada tugas yang meminta kita mengetahui <b>seberapa besar ukuran benda</b>. Keduanya tidak dilakukan dengan cara yang sama.</p>
+    <div class="count-definition-grid">
+     <article class="count-definition count-definition-blue"><div class="count-definition-icon">🔩</div><span class="count-mini-label">KONSEP 01</span><h4>Membilang</h4><p>Membilang adalah menentukan <b>jumlah objek</b> dengan menghitung satu per satu. Hasilnya berupa bilangan cacah dan tidak memerlukan alat ukur panjang.</p><div class="count-example"><b>Contoh di bengkel</b><span>Menghitung jumlah baut, mur, ring, atau komponen yang tersedia.</span></div></article>
+     <article class="count-definition count-definition-violet"><div class="count-definition-icon">📐</div><span class="count-mini-label">KONSEP 02</span><h4>Mengukur</h4><p>Mengukur adalah membandingkan suatu besaran dengan satuan baku menggunakan alat ukur yang sesuai. Hasilnya menyatakan <b>nilai ukuran dan satuan</b>.</p><div class="count-example"><b>Contoh di bengkel</b><span>Mengukur panjang batang baja, diameter poros, atau ketebalan pelat.</span></div></article>
+    </div>
+    <div class="count-reminder"><b>Ingat!</b> Membilang menjawab pertanyaan “berapa jumlahnya?”, sedangkan mengukur menjawab “berapa panjang, diameter, atau ketebalannya?”.</div>
+    <button class="btn3d yellow" onclick="startCountQuestions()">Lanjut ke Contoh dan Pertanyaan</button>
+   </div>
+   <div id="countQuiz" class="hidden"><div class="count-quiz-head"><span class="count-tag">UJI PEMAHAMAN</span><span id="countProgress">CONTOH 1 / 6</span></div>
+    <div class="two-col" style="margin-top:18px">
+     <div><div class="card-illustration" style="border-radius:16px;margin:0 0 15px;background:linear-gradient(135deg,#fff0c5,#f6f8eb)"><span class="card-emoji">🧰</span></div><h3 style="margin:0;color:#244d62">Kasus Bengkel</h3><p class="instruction">Baca situasi berikut, lalu tentukan apakah teknisi sedang membilang atau mengukur.</p><div id="countPrompt" class="panel" style="padding:16px;background:#f6f8ef"></div></div>
+     <div><h3 style="margin-top:0;color:#244d62">Apa yang harus dilakukan?</h3><div id="countChoices" class="option-list"></div><div id="countFeedback" class="feedback hidden" style="margin-top:12px"></div><button class="btn3d green" id="countNext" onclick="nextCount()" style="margin-top:13px" disabled>Contoh Berikutnya</button></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="tools" class="screen content-screen hidden">
+ <div class="wrap">
+  <div class="backrow"><button class="btn3d cream" onclick="showScreen('explore')">Kembali ke Pusat Eksplorasi</button></div>
+  <div class="page-heading"><h2>Kenali Alat Ukur</h2><p>Kenali fungsi, komponen, ketelitian, dan cara membaca tiga alat ukur yang digunakan dalam pemeriksaan benda kerja.</p></div>
+  <div class="panel" style="margin-top:17px">
+   <div class="tool-grid">
+    <button class="tool-choice active" onclick="selectToolInfo('ruler',this)"><span class="tool-emoji">📏</span><b>Mistar</b><small>Skala terkecil 1 mm</small></button>
+    <button class="tool-choice" onclick="selectToolInfo('caliper',this)"><span class="tool-emoji">🛠️</span><b>Jangka Sorong</b><small>Skala terkecil 0,1 mm</small></button>
+    <button class="tool-choice" onclick="selectToolInfo('micro',this)"><span class="tool-emoji">🔧</span><b>Mikrometer</b><small>Skala terkecil 0,01 mm</small></button>
+   </div>
+   <div class="two-col" style="margin-top:20px;align-items:start">
+    <div class="measure-zone"><span class="section-kicker">KENALI BENTUK ALAT</span><div id="toolInfoSvg" class="instrument-visual"></div><div id="toolInfoName" style="font-size:20px;font-weight:950;color:#174e3b">Mistar</div><div id="toolInfoPrecision" class="readout"><small>SKALA TERKECIL</small><strong>1 mm</strong></div><p class="instruction">Amati bentuk alat dan bagian-bagiannya.</p></div>
+    <div class="tool-guide-content"><span class="section-kicker">PANDUAN ALAT UKUR</span><div class="tool-info-intro"><span class="tool-info-chip">MATERI INTI · PENGUKURAN</span><h3 id="toolInfoHeading" style="color:#174e3b;margin:6px 0 8px">Mistar</h3></div><p id="toolInfoDesc" class="instruction"></p><h4 class="guide-section-title">01 · Karakteristik alat</h4><div class="guide-grid" id="toolInfoFacts"></div><h4 class="guide-section-title">02 · Bagian alat dan fungsinya</h4><div class="tool-parts-grid" id="toolInfoParts"></div><div class="guide-callout" id="toolInfoExample"></div><div class="guide-steps" id="toolInfoSteps"></div><div class="guide-reading-note"><b>Ingat saat mengukur</b><p>Pastikan benda dan alat berada pada posisi yang tepat, baca skala dengan mata tegak lurus, dan tuliskan hasil beserta satuannya.</p></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="lab" class="screen content-screen hidden">
+ <div class="wrap">
+  <div class="backrow"><button class="btn3d cream" onclick="showScreen('explore')">Kembali ke Pusat Eksplorasi</button></div>
+  <div class="page-heading"><h2>Virtual Measurement Lab</h2><p>Pilih benda kerja dan alat ukur. Amati bagaimana benda ditempatkan pada alat dan bagaimana skala menunjukkan hasil pengukuran.</p></div>
+  <div class="panel" style="margin-top:16px">
+   <div class="two-col">
+    <div>
+     <div class="lab-section-card"><h3 style="color:#315f69">01 · Pilih instrumen</h3>
+     <div class="tool-grid">
+      <button class="tool-choice active" data-tool="ruler" onclick="chooseLabTool('ruler',this)"><span class="tool-emoji">📏</span><b>Mistar</b><small>1 mm</small></button>
+      <button class="tool-choice" data-tool="caliper" onclick="chooseLabTool('caliper',this)"><span class="tool-emoji">🛠️</span><b>Jangka Sorong</b><small>0,1 mm</small></button>
+      <button class="tool-choice" data-tool="micro" onclick="chooseLabTool('micro',this)"><span class="tool-emoji">🔧</span><b>Mikrometer</b><small>0,01 mm</small></button>
+     </div>
+     </div><div class="lab-section-card"><h3 style="color:#315f69">02 · Pilih benda kerja</h3>
+     <div class="sample-pills" id="categoryPills"></div>
+     <div id="objectGrid" class="object-grid"></div>
+     <p class="instruction" style="margin-top:12px">Pilih sampel untuk menampilkannya pada area pemeriksaan.</p></div>
+    </div>
+    <div>
+     <div class="lab-section-card"><h3 style="color:#315f69">03 · Area pemeriksaan</h3>
+     <div class="measure-zone" id="dropMeasureZone" ondragover="allowMeasureDrop(event)" ondragleave="leaveMeasureDrop(event)" ondrop="dropMeasureObject(event)">
+      
+      <div id="measureZoneTitle" class="zone-hint">Pilih benda kerja dari daftar</div>
+      <div class="instrument-visual" id="labInstrumentArt"></div>
+      <div id="labReadingControl" class="lab-reading-control" style="display:none"></div>
+      <div class="readout" id="labReadout"><small>HASIL PENGUKURAN</small><strong>--.--</strong><em>mm</em></div>
+      <div class="measure-actions"><button class="btn3d green" onclick="performMeasurement()">Lakukan Pengukuran</button><button class="btn3d cream" onclick="resetMeasurement()">Ulangi</button></div>
+      <div class="feedback" id="labFeedback">Pilih salah satu alat ukur dan benda kerja untuk memulai pemeriksaan.</div>
+     </div>
+     </div><div class="panel" style="padding:13px;margin-top:13px">
+      <b style="font-size:12px;color:#28576a">Catatan Pengukuran</b>
+      <table class="measure-log"><thead><tr><th>Sampel</th><th>Alat</th><th>Hasil</th></tr></thead><tbody id="measurementLog"><tr><td colspan="3">Belum ada pengukuran.</td></tr></tbody></table>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="challenge" class="screen content-screen hidden">
+ <div class="wrap">
+  <div class="backrow"><button class="btn3d cream" onclick="showScreen('explore')">Kembali ke Pusat Eksplorasi</button></div>
+  <div class="page-heading"><h2>Precision Challenge</h2><p>Uji kemampuanmu memilih alat dan memahami hasil pengukuran dalam situasi bengkel.</p></div>
+  <div class="challenge-layout" style="margin-top:16px">
+   <aside class="challenge-side"><h3>Misi Teknisi Junior</h3><p>Selesaikan sepuluh kasus untuk menguji pemahamanmu tentang membilang, mengukur, alat ukur, dan ketelitian.</p><div class="progress-track"><span id="challengeProgress"></span></div><b id="challengeCount" style="font-size:12px">Kasus 1 dari 5</b><div style="margin-top:15px;font-size:10px;color:#d8e7e7">⭐ Skor: <b id="challengeScore">0</b></div></aside>
+   <div class="question-card"><div class="question-meta"><span id="challengeTopic">MEMBILANG ATAU MENGUKUR</span><span id="challengeNo">01 / 05</span></div><h3 id="challengeQuestion"></h3><div id="challengeOptions" class="option-list"></div><div id="challengeFeedback" class="feedback hidden" style="margin-top:12px"></div><div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn3d green" id="challengeNext" onclick="nextChallenge()" disabled>Kasus Berikutnya</button><button class="btn3d cream" onclick="resetChallenge()">Ulangi Tantangan</button></div><div id="challengeFinal" class="result-summary hidden" style="margin-top:16px"></div></div>
+  </div>
+ </div>
+</section>
+
+<div id="howModal" class="hidden" style="position:fixed;inset:0;background:#102f45aa;z-index:100;display:grid;place-items:center;padding:20px">
+ <div class="panel" style="max-width:530px;width:100%;border:3px solid #fff;box-shadow:0 12px 0 #b8c7bb,0 22px 45px #102f4560">
+  <div style="display:flex;align-items:center;gap:10px"><span style="font-size:30px">🧭</span><h2 style="margin:0;color:#1d4d65">Cara Eksplorasi</h2></div>
+  <ol style="font-size:12px;line-height:1.9;color:#5e7580;padding-left:20px"><li>Tekan <b>Mulai Eksplorasi</b> untuk membuka pusat aktivitas.</li><li>Kerjakan aktivitas Count or Measure dan Kenali Alat Ukur.</li><li>Di Virtual Measurement Lab, pilih alat dan benda kerja, lalu seret atau klik benda untuk memasukkannya ke area pemeriksaan.</li><li>Tekan Lakukan Pengukuran dan amati hasil pada layar digital.</li><li>Selesaikan Precision Challenge untuk mengumpulkan skor.</li></ol>
+  <button class="btn3d green" onclick="closeHow()">Mengerti, Mulai Eksplorasi</button>
+ </div>
+</div>
+<div id="toast" style="position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#173f60;color:white;padding:12px 18px;border-radius:13px;font-size:11px;font-weight:900;box-shadow:0 5px 0 #0e2d42;z-index:120;display:none"></div>
+<footer class="footer">WidyMeasure Lab · Digital Precision Measurement Workshop · Media simulasi pembelajaran</footer>
+
+<script>
+let selectedTool='caliper';let selectedCategory='shaft';let selectedObject=null;let measurementLog=[];let measuredSet=new Set();
+const precision={ruler:1,caliper:.1,micro:.01};
+const toolNames={ruler:'Mistar',caliper:'Jangka Sorong',micro:'Mikrometer Sekrup'};
+const objects=[
+ {id:'bar01',cat:'bar',name:'Batang Baja 01',short:'Baja 01',icon:'▰',shape:'batang',value:120,unit:'mm',tool:'ruler',desc:'Panjang batang baja.' ,dimension:'panjang'},
+ {id:'bar02',cat:'bar',name:'Batang Baja 02',short:'Baja 02',icon:'▰',shape:'batang',value:121,unit:'mm',tool:'ruler',desc:'Batang baja.' ,dimension:'panjang'},
+ {id:'bar03',cat:'bar',name:'Batang Baja 03',short:'Baja 03',icon:'▰',shape:'batang',value:119,unit:'mm',tool:'ruler',desc:'Batang baja.' ,dimension:'panjang'},
+ {id:'shaft01',cat:'shaft',name:'Poros Logam 01',short:'Poros 01',icon:'⚙',shape:'poros',value:20.0,unit:'mm',tool:'caliper',desc:'Diameter luar poros.' ,dimension:'diameter'},
+ {id:'shaft02',cat:'shaft',name:'Poros Logam 02',short:'Poros 02',icon:'⚙',shape:'poros',value:20.1,unit:'mm',tool:'caliper',desc:'Diameter luar poros.' ,dimension:'diameter'},
+ {id:'shaft03',cat:'shaft',name:'Poros Logam 03',short:'Poros 03',icon:'⚙',shape:'poros',value:20.2,unit:'mm',tool:'caliper',desc:'Diameter luar poros.' ,dimension:'diameter'},
+ {id:'shaft04',cat:'shaft',name:'Poros Logam 04',short:'Poros 04',icon:'⚙',shape:'poros',value:19.9,unit:'mm',tool:'caliper',desc:'Diameter luar poros.' ,dimension:'diameter'},
+ {id:'pipe01',cat:'pipe',name:'Pipa Logam 01',short:'Pipa 01',icon:'◉',shape:'pipa',value:25.0,unit:'mm',tool:'caliper',desc:'Diameter luar pipa.' ,dimension:'diameter'},
+  {id:'pipe02',cat:'pipe',name:'Pipa Logam 02',short:'Pipa 02',icon:'◉',shape:'pipa',value:25.1,unit:'mm',tool:'caliper',desc:'Diameter luar pipa.' ,dimension:'diameter'},
+ {id:'pipe03',cat:'pipe',name:'Pipa Logam 03',short:'Pipa 03',icon:'◉',shape:'pipa',value:24.8,unit:'mm',tool:'caliper',desc:'Diameter luar pipa.' ,dimension:'diameter'},
+ {id:'plate01',cat:'plate',name:'Pelat Baja 01',short:'Pelat 01',icon:'▱',shape:'pelat',value:2.31,unit:'mm',tool:'micro',desc:'Ketebalan pelat.' ,dimension:'ketebalan'},
+ {id:'plate02',cat:'plate',name:'Pelat Baja 02',short:'Pelat 02',icon:'▱',shape:'pelat',value:2.34,unit:'mm',tool:'micro',desc:'Ketebalan pelat.' ,dimension:'ketebalan'},
+ {id:'plate03',cat:'plate',name:'Pelat Baja 03',short:'Pelat 03',icon:'▱',shape:'pelat',value:2.32,unit:'mm',tool:'micro',desc:'Ketebalan pelat.' ,dimension:'ketebalan'},
+ {id:'spacer01',cat:'spacer',name:'Spacer 01',short:'Spacer 01',icon:'⭕',shape:'spacer',value:5.01,unit:'mm',tool:'micro',desc:'Ketebalan spacer.' ,dimension:'ketebalan'},
+  {id:'spacer02',cat:'spacer',name:'Spacer 02',short:'Spacer 02',icon:'⭕',shape:'spacer',value:5.03,unit:'mm',tool:'micro',desc:'Ketebalan spacer.' ,dimension:'ketebalan'},
+ {id:'spacer03',cat:'spacer',name:'Spacer 03',short:'Spacer 03',icon:'⭕',shape:'spacer',value:4.98,unit:'mm',tool:'micro',desc:'Ketebalan spacer.' ,dimension:'ketebalan'}
+];
+const categories=[['bar','Batang'],['shaft','Poros'],['pipe','Pipa'],['plate','Pelat'],['spacer','Spacer']];
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});if(id==='lab')renderObjects();if(id==='count'){countIndex=0;countPhase='intro';document.getElementById('countIntro').classList.remove('hidden');document.getElementById('countQuiz').classList.add('hidden');}if(id==='tools')selectToolInfo('ruler',document.querySelector('#tools .tool-choice'));if(id==='challenge'&&!challengeStarted)resetChallenge()}
+function goHome(){showScreen('home')}
+function showHow(){document.getElementById('howModal').classList.remove('hidden')}
+function closeHow(){document.getElementById('howModal').classList.add('hidden');showScreen('explore')}
+function addXP(n){}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2300)}
+
+function metalDefs(prefix='m'){
+ return `<defs>
+ <linearGradient id="${prefix}steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7fbfc"/><stop offset=".18" stop-color="#b9c9ce"/><stop offset=".42" stop-color="#eef3f3"/><stop offset=".68" stop-color="#8198a1"/><stop offset="1" stop-color="#dce5e6"/></linearGradient>
+ <linearGradient id="${prefix}dark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#718891"/><stop offset=".5" stop-color="#dce5e5"/><stop offset="1" stop-color="#71858c"/></linearGradient>
+ <linearGradient id="${prefix}brass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9e19b"/><stop offset=".5" stop-color="#c7953e"/><stop offset="1" stop-color="#8d6229"/></linearGradient>
+ <linearGradient id="${prefix}pipe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#526a73"/><stop offset=".18" stop-color="#e5eeee"/><stop offset=".38" stop-color="#8da3aa"/><stop offset=".55" stop-color="#f6f8f7"/><stop offset=".82" stop-color="#82969c"/><stop offset="1" stop-color="#405b65"/></linearGradient>
+ <filter id="${prefix}shadow" x="-30%" y="-40%" width="160%" height="190%"><feGaussianBlur stdDeviation="3"/></filter>
+ </defs>`;
+}
+function rulerMarks(x0,y0,width,count=31){
+ return Array.from({length:count},(_,i)=>{let x=x0+i*width/(count-1), ht=i%10===0?24:i%5===0?17:9;return `<path d="M${x.toFixed(1)} ${y0}v${ht}" stroke="#263e3c" stroke-width="${i%5===0?1.5:1}"/>${i%10===0?`<text x="${x}" y="${y0+ht+13}" text-anchor="middle" font-size="9" fill="#344a42">${i/10}</text>`:''}`}).join('');
+}
+
+function objectShapeSvg(obj,x=100,y=70,w=220,h=48){
+ if(!obj)return '';
+ if(obj.shape==='poros')return `<g transform="translate(${x} ${y})"><ellipse cx="14" cy="${h/2}" rx="13" ry="${h/2}" fill="#71858c" stroke="#536b73"/><rect x="14" y="1" width="${w-28}" height="${h-2}" rx="4" fill="url(#msteel)" stroke="#687f86"/><path d="M24 7H${w-24}" stroke="#fff" stroke-width="4" opacity=".8"/><ellipse cx="${w-14}" cy="${h/2}" rx="13" ry="${h/2}" fill="#9babb0" stroke="#536b73"/></g>`;
+ if(obj.shape==='pipa')return `<g transform="translate(${x} ${y})"><path d="M16 8H${w-16}V${h-8}H16Z" fill="url(#mpipe)" stroke="#526b73" stroke-width="1.8"/><path d="M25 13H${w-27}" stroke="#fff" stroke-width="3" opacity=".82"/><path d="M28 ${h-13}H${w-28}" stroke="#314f59" stroke-width="2" opacity=".45"/><ellipse cx="16" cy="${h/2}" rx="16" ry="${(h-12)/2}" fill="#aebdc1" stroke="#405d67" stroke-width="2.2"/><ellipse cx="16" cy="${h/2}" rx="9" ry="${(h-12)/2-5}" fill="#203b45" stroke="#eaf0f0" stroke-width="3"/><ellipse cx="${w-16}" cy="${h/2}" rx="16" ry="${(h-12)/2}" fill="#aebdc1" stroke="#405d67" stroke-width="2.2"/><ellipse cx="${w-16}" cy="${h/2}" rx="9" ry="${(h-12)/2-5}" fill="#203b45" stroke="#eaf0f0" stroke-width="3"/><path d="M35 9H${w-35}" stroke="#fff" stroke-width="2" opacity=".65"/></g>`;
+ if(obj.shape==='pelat')return `<g transform="translate(${x} ${y})"><path d="M5 14L${w-8} 14L${w} ${h-8}L0 ${h-8}Z" fill="url(#msteel)" stroke="#617982" stroke-width="2"/><path d="M18 18L${w-24} 18" stroke="#fff" stroke-width="4" opacity=".8"/></g>`;
+ if(obj.shape==='spacer')return `<g transform="translate(${x} ${y})"><path d="M${w*.18} ${h*.18}H${w*.82}V${h*.82}H${w*.18}Z" fill="url(#msteel)" stroke="#627982" stroke-width="3"/><path d="M${w*.39} ${h*.18}H${w*.61}V${h*.82}H${w*.39}Z" fill="#304b55" stroke="#edf2f0" stroke-width="3"/></g>`;
+ return `<g transform="translate(${x} ${y})"><rect x="4" y="8" width="${w-8}" height="${h-16}" rx="5" fill="url(#msteel)" stroke="#647b83" stroke-width="2"/></g>`;
+}
+
+
+
+function sceneRuler(obj){
+ const isLength=obj.dimension==='panjang';
+ const diameter=Math.max(5,Number(obj.value)||20);
+ const mmScale=isLength?2.7:8, scaleStart=isLength?48:72, rulerY=isLength?112:91;
+ const objWidth=isLength?Math.min(360,diameter*mmScale):diameter*mmScale;
+ const objX=isLength?scaleStart:scaleStart;
+ const objY=isLength?82:58;
+ const shape=obj.shape;
+ const object=isLength
+  ? `<rect x="${objX}" y="${objY}" width="${objWidth}" height="32" rx="5" fill="url(#msteel)" stroke="#526d76" stroke-width="2"/><path d="M${objX+10} ${objY+7}H${objX+objWidth-10}" stroke="#fff" stroke-width="4" opacity=".7"/>`
+  : shape==='pipa'
+   ? `<circle cx="${scaleStart+objWidth/2}" cy="91" r="${objWidth/2}" fill="url(#mpipe)" stroke="#526d76" stroke-width="3"/><circle cx="${scaleStart+objWidth/2}" cy="91" r="${objWidth*.24}" fill="#29434c" stroke="#e8eeee" stroke-width="5"/>`
+   : shape==='spacer'
+    ? `<circle cx="${scaleStart+objWidth/2}" cy="91" r="${objWidth/2}" fill="url(#msteel)" stroke="#526d76" stroke-width="3"/><circle cx="${scaleStart+objWidth/2}" cy="91" r="${objWidth*.22}" fill="#29434c" stroke="#e8eeee" stroke-width="4"/>`
+    : `<circle cx="${scaleStart+objWidth/2}" cy="91" r="${objWidth/2}" fill="url(#msteel)" stroke="#526d76" stroke-width="3"/><path d="M${scaleStart+objWidth*.2} 65Q${scaleStart+objWidth/2} 51 ${scaleStart+objWidth*.8} 65" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/>`;
+ const totalMM=isLength?140:40, scaleEnd=scaleStart+totalMM*mmScale;
+ const ticks=Array.from({length:totalMM+1},(_,i)=>{
+   const x=scaleStart+i*mmScale, major=i%10===0, mid=i%5===0;
+   return `<path d="M${x} ${rulerY}v${major?27:mid?19:11}" stroke="#344b40" stroke-width="${major?1.8:1}"/>${major?`<text x="${x}" y="${rulerY+41}" text-anchor="middle" font-size="10" fill="#263b32">${i}</text>`:''}`;
+ }).join('');
+ return `<svg viewBox="0 0 480 230" role="img" aria-label="Penggaris metrik dengan skala milimeter yang sesuai dengan diameter benda, titik nol tepat di tepi benda">${metalDefs('m')}
+ <text x="240" y="20" text-anchor="middle" font-size="12" font-weight="900" fill="#405b53">MISTAR / PENGGARIS METRIK</text>
+ ${object}
+ <rect x="${scaleStart-7}" y="${rulerY-5}" width="${totalMM*mmScale+14}" height="38" rx="3" fill="#f2dfac" stroke="#a9894b" stroke-width="2"/>
+ ${ticks}
+ <path d="M${scaleStart} ${rulerY-12}V${rulerY+48}" stroke="#267448" stroke-width="3"/>
+ <path d="M${scaleStart+objWidth} ${rulerY-12}V${rulerY+31}" stroke="#bd8429" stroke-width="2" stroke-dasharray="3 2"/>
+ <text x="${scaleStart}" y="${rulerY+61}" text-anchor="middle" font-size="10" font-weight="900" fill="#267448">0</text>
+ <text x="${scaleStart+objWidth}" y="${rulerY-18}" text-anchor="middle" font-size="10" font-weight="900" fill="#9a6720">${diameter} mm</text>
+ <text x="240" y="218" text-anchor="middle" font-size="10" font-weight="800" fill="#4b625e">${isLength?'UJUNG BATANG TEPAT DI TITIK NOL':'SKALA NOL SEJAJAR DENGAN TEPI BENDA · UKUR DIAMETER'}</text>
+ </svg>`;
+}
+function sceneCaliper(obj){
+ const pipe=obj.shape==='pipa', spacer=obj.shape==='spacer';
+ const r=pipe?29:spacer?25:27;
+ const center=145;
+ const specimen=pipe
+  ? `<circle cx="${center}" cy="178" r="${r}" fill="url(#mpipe)" stroke="#4f6971" stroke-width="3"/><circle cx="${center}" cy="178" r="${r*.48}" fill="#29434c" stroke="#e9eeee" stroke-width="5"/><path d="M${center-r*.55} 155Q${center} 140 ${center+r*.55} 155" fill="none" stroke="#fff" stroke-width="4" opacity=".65"/>`
+  : spacer
+   ? `<circle cx="${center}" cy="178" r="${r}" fill="url(#msteel)" stroke="#4f6971" stroke-width="3"/><circle cx="${center}" cy="178" r="10" fill="#29434c" stroke="#e9eeee" stroke-width="4"/>`
+   : `<circle cx="${center}" cy="178" r="${r}" fill="url(#msteel)" stroke="#4f6971" stroke-width="3"/>`;
+ return `<svg viewBox="0 0 560 280" role="img" aria-label="Jangka sorong dengan skala utama, skala nonius, rahang tetap dan rahang geser yang menjepit benda">${metalDefs('m')}
+ <text x="280" y="20" text-anchor="middle" font-size="12" font-weight="900" fill="#405b53">JANGKA SORONG · MENGUKUR DIAMETER LUAR</text>
+ <!-- main beam, horizontal as on a real vernier caliper -->
+ <rect x="42" y="112" width="486" height="27" rx="3" fill="url(#msteel)" stroke="#627982" stroke-width="2"/>
+ <path d="M48 116H522" stroke="#fff" stroke-width="3" opacity=".8"/>
+ ${Array.from({length:101},(_,i)=>{let x=51+i*4.7;return `<path d="M${x} 114v${i%10===0?15:i%5===0?10:5}" stroke="#354d4c" stroke-width=".8"/>${i%10===0?`<text x="${x}" y="153" font-size="8" text-anchor="middle" fill="#354d4c">${i/10}</text>`:''}`}).join('')}
+ <!-- fixed jaw: body above beam, outer measuring jaw below beam ending at x115 -->
+ <path d="M57 43H82V112H57Z" fill="url(#msteel)" stroke="#596f77" stroke-width="2"/>
+ <path d="M57 139H82V202H115V216H68L48 139Z" fill="url(#msteel)" stroke="#596f77" stroke-width="2"/>
+ <path d="M63 48H76V107" fill="none" stroke="#fff" stroke-width="3"/>
+ <!-- sliding jaw carriage with matching opposing lower jaw, tip at x175 -->
+ <rect x="165" y="105" width="76" height="42" rx="4" fill="url(#msteel)" stroke="#607780" stroke-width="2"/>
+ <path d="M194 43H219V112H194Z" fill="url(#msteel)" stroke="#596f77" stroke-width="2"/>
+ <path d="M194 139H219V216H179V202H194Z" fill="url(#msteel)" stroke="#596f77" stroke-width="2"/>
+ <path d="M200 48H213V107" fill="none" stroke="#fff" stroke-width="3"/>
+ <!-- object is deliberately drawn in front of the lower jaws, held between their inward-facing tips -->
+ ${specimen}
+ <!-- vernier scale on the sliding carriage -->
+ <rect x="170" y="157" width="66" height="18" rx="2" fill="#e1e9e8" stroke="#657d84"/>
+ ${Array.from({length:11},(_,i)=>`<path d="M${174+i*5.8} 158v${i%5===0?12:7}" stroke="#344d4c" stroke-width=".9"/>`).join('')}
+ <path d="M115 178H116M174 178H175" stroke="#bd8429" stroke-width="3"/>
+ <path d="M115 171V185M175 171V185" stroke="#bd8429" stroke-width="2"/>
+ <text x="82" y="239" text-anchor="middle" font-size="9" font-weight="800" fill="#405b53">RAHANG TETAP</text>
+ <text x="208" y="239" text-anchor="middle" font-size="9" font-weight="800" fill="#405b53">RAHANG GESER</text>
+ <text x="202" y="96" text-anchor="middle" font-size="9" font-weight="800" fill="#405b53">SKALA NONIUS</text>
+ <text x="410" y="177" text-anchor="middle" font-size="10" font-weight="800" fill="#4b625e">SKALA UTAMA</text>
+ <text x="280" y="267" text-anchor="middle" font-size="10" fill="#4b625e">Benda berada di antara kedua rahang luar.</text>
+ </svg>`;
+}
+
+
+
+
+
+function sceneMicrometer(obj){
+ const shape=obj.shape,isPlate=shape==='pelat',isSpacer=shape==='spacer',isPipe=shape==='pipa';
+ const sample=isPlate
+  ? `<rect x="258" y="91" width="66" height="15" fill="url(#msteel)" stroke="#405f69" stroke-width="2.5"/><path d="M263 94H319" stroke="#fff" stroke-width="3"/>`
+  : isSpacer
+   ? `<rect x="270" y="91" width="42" height="15" rx="2" fill="url(#msteel)" stroke="#405f69" stroke-width="2.5"/>`
+   : isPipe
+    ? `<circle cx="291" cy="98" r="27" fill="url(#mpipe)" stroke="#405f69" stroke-width="2.5"/><circle cx="291" cy="98" r="12" fill="#29434c" stroke="#edf2f0" stroke-width="4"/>`
+    : `<rect x="274" y="91" width="34" height="15" rx="2" fill="url(#msteel)" stroke="#405f69" stroke-width="2.5"/>`;
+ return `<svg viewBox="0 0 620 300" role="img" aria-label="Mikrometer sekrup dengan rangka U terbuka ke atas, benda berada di antara anvil dan spindle">${metalDefs('m')}
+ <text x="310" y="18" text-anchor="middle" font-size="12" font-weight="900" fill="#405b53">MIKROMETER SEKRUP · PENGUKURAN KETEBALAN / DIAMETER</text>
+ <!-- U-shaped forged frame: curved base below, two upright arms -->
+ <path d="M190 56V158Q190 248 278 248H342Q430 248 430 158V56" fill="none" stroke="#174e64" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M190 61V157Q190 225 278 225H342Q430 225 430 157V61" fill="none" stroke="#438da4" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M205 67V154Q205 210 281 210" fill="none" stroke="#b4dce0" stroke-width="3" opacity=".85"/>
+ <!-- upper left fixed anvil, directed horizontally toward the spindle -->
+ <rect x="213" y="73" width="44" height="32" rx="3" fill="url(#msteel)" stroke="#536e78" stroke-width="2"/>
+ <path d="M217 77H253" stroke="#fff" stroke-width="3"/>
+ <!-- object between fixed anvil face and movable spindle face -->
+ ${sample}
+ <!-- spindle shaft approaches from the right -->
+ <rect x="324" y="86" width="89" height="24" rx="3" fill="url(#msteel)" stroke="#536e78" stroke-width="2"/>
+ <path d="M329 90H408" stroke="#fff" stroke-width="4" opacity=".85"/>
+ <rect x="318" y="80" width="9" height="36" rx="1" fill="#d7e2e2" stroke="#526d76" stroke-width="1.5"/>
+ <!-- sleeve/barrel and main scale -->
+ <rect x="408" y="66" width="82" height="64" rx="8" fill="url(#msteel)" stroke="#566f78" stroke-width="2"/>
+ <path d="M412 98H486" stroke="#344c4e" stroke-width="2"/>
+ ${Array.from({length:9},(_,i)=>{let x=418+i*8;return `<path d="M${x} ${i%2===0?76:87}v${i%2===0?44:23}" stroke="#344d4c" stroke-width="1.1"/>${i%2===0?`<text x="${x}" y="72" font-size="7" text-anchor="middle" fill="#344d4c">${i/2}</text>`:''}`}).join('')}
+ <!-- thimble -->
+ <rect x="486" y="60" width="78" height="76" rx="16" fill="url(#msteel)" stroke="#536f79" stroke-width="2"/>
+ ${Array.from({length:17},(_,i)=>`<path d="M${492+i*4.45} 65v${i%4===0?66:50}" stroke="#536b73" stroke-width="${i%4===0?1.5:1}"/>`).join('')}
+ <!-- ratchet at the far right -->
+ <rect x="560" y="78" width="45" height="40" rx="17" fill="url(#msteel)" stroke="#536f79" stroke-width="2"/>
+ ${Array.from({length:5},(_,i)=>`<path d="M${568+i*8} 82v32" stroke="#617980" stroke-width="1.4"/>`).join('')}
+ <text x="235" y="54" text-anchor="middle" font-size="9" font-weight="800" fill="#405b53">ANVIL</text>
+ <path d="M235 58V73" stroke="#6a7d72"/>
+ <text x="291" y="151" text-anchor="middle" font-size="10" font-weight="900" fill="#9a6720">BENDA DIUKUR</text>
+ <path d="M291 143V126" stroke="#bd8429" stroke-width="2"/>
+ <text x="368" y="78" text-anchor="middle" font-size="9" font-weight="800" fill="#405b53">SPINDLE</text>
+ <text x="449" y="52" text-anchor="middle" font-size="9" font-weight="800" fill="#405b53">SLEEVE / SKALA UTAMA</text>
+ <text x="525" y="153" text-anchor="middle" font-size="9" font-weight="800" fill="#405b53">THIMBLE</text>
+ <text x="582" y="137" text-anchor="middle" font-size="8" font-weight="800" fill="#405b53">RATCHET</text>
+ <text x="310" y="282" text-anchor="middle" font-size="10" fill="#4b625e">Benda dijepit di antara anvil dan spindle pada bagian atas rangka.</text>
+ </svg>`;
+}
+function measurementSceneSvg(obj,tool){
+ if(!obj)return '';
+ if(tool==='ruler')return sceneRuler(obj);
+ if(tool==='caliper')return sceneCaliper(obj);
+ return sceneMicrometer(obj);
+}
+function svgRuler(){return `<svg viewBox="0 0 440 120">${metalDefs('t')}<rect x="14" y="24" width="412" height="54" rx="8" fill="url(#tsteel)" stroke="#71848a" stroke-width="3"/>${rulerMarks(24,28,390,40)}</svg>`}
+function svgCaliper(value=20){return sceneCaliper({value,shape:'poros'})}
+function svgMicrometer(value=2.3){return sceneMicrometer({value,shape:'pelat'})}
+function objectSvg(obj){return `<svg viewBox="0 0 180 70" role="img" aria-label="${obj.name}">${metalDefs('m')}${objectShapeSvg(obj,5,8,170,54)}</svg>`}
+const countCases=[
+ {title:'Kotak Baut',text:'Di meja perakitan terdapat 24 baut yang akan digunakan untuk memasang komponen mesin.',answer:'count',why:'Ini termasuk membilang karena teknisi menentukan jumlah benda satu per satu. Hasilnya adalah 24 baut, bukan ukuran panjang atau diameter.'},
+ {title:'Batang Baja',text:'Teknisi ingin mengetahui panjang batang baja sebelum memotongnya menjadi ukuran tertentu.',answer:'measure',why:'Ini termasuk mengukur karena teknisi menentukan besaran panjang dengan membandingkan batang terhadap skala mistar.'},
+ {title:'Persediaan Mur',text:'Petugas gudang memeriksa berapa banyak mur yang tersisa di dalam kotak perkakas.',answer:'count',why:'Ini termasuk membilang karena yang dicari adalah jumlah mur yang tersedia.'},
+ {title:'Diameter Poros',text:'Sebelum dipasang, teknisi harus mengetahui diameter luar sebuah poros logam.',answer:'measure',why:'Ini termasuk mengukur karena diameter merupakan besaran panjang yang dinyatakan dengan satuan, misalnya milimeter.'},
+ {title:'Ketebalan Pelat',text:'Seorang teknisi memeriksa ketebalan pelat baja agar sesuai dengan kebutuhan komponen.',answer:'measure',why:'Ini termasuk mengukur karena ketebalan merupakan besaran yang harus dibandingkan dengan satuan menggunakan alat ukur yang sesuai.'},
+ {title:'Komponen Siap Rakit',text:'Di meja kerja tersedia beberapa ring. Teknisi diminta mencatat jumlah ring sebelum proses perakitan dimulai.',answer:'count',why:'Ini termasuk membilang karena teknisi hanya menentukan banyaknya ring, bukan ukuran fisiknya.'}
+];let countIndex=0,countDone=false,countPhase='intro';
+function startCountQuestions(){countPhase='quiz';document.getElementById('countIntro').classList.add('hidden');document.getElementById('countQuiz').classList.remove('hidden');countIndex=0;renderCount()}
+function renderCount(){let c=countCases[countIndex];document.getElementById('countProgress').textContent='CONTOH '+(countIndex+1)+' / '+countCases.length;document.getElementById('countPrompt').innerHTML='<b style="color:#285b6d">'+c.title+'</b><p class="instruction">'+c.text+'</p>';document.getElementById('countChoices').innerHTML='';[['count','Membilang'],['measure','Mengukur']].forEach(([v,l])=>{let b=document.createElement('button');b.className='option';b.textContent=l;b.onclick=()=>answerCount(v,b);document.getElementById('countChoices').appendChild(b)});document.getElementById('countFeedback').classList.add('hidden');document.getElementById('countNext').disabled=true;document.getElementById('countNext').textContent=countIndex===countCases.length-1?'Selesai':'Contoh Berikutnya';countDone=false}
+function answerCount(v,b){if(countDone)return;countDone=true;let c=countCases[countIndex],ok=v===c.answer;document.querySelectorAll('#countChoices button').forEach(x=>x.disabled=true);let f=document.getElementById('countFeedback');f.classList.remove('hidden');f.innerHTML=(ok?'✔ <b>Tepat!</b> ':'Belum tepat. ')+c.why;document.getElementById('countNext').disabled=false}
+function nextCount(){if(!countDone)return;if(countIndex<countCases.length-1){countIndex++;renderCount()}else{toast('Semua contoh berhasil diselesaikan!');document.getElementById('countQuiz').classList.add('hidden');document.getElementById('countIntro').classList.remove('hidden');countPhase='intro';countIndex=0}}
+const toolDetails={
+ ruler:{
+  name:'Mistar / Penggaris',precision:'1 mm',
+  desc:'Mistar atau penggaris merupakan alat ukur panjang dengan skala tetap yang dicetak pada badan alat. Mistar digunakan untuk mengukur panjang, lebar, tinggi, atau jarak lurus pada benda kerja. Dalam pemeriksaan komponen, mistar sesuai untuk ukuran yang relatif besar dan tidak membutuhkan ketelitian setinggi jangka sorong atau mikrometer. Pembacaan dilakukan dengan membandingkan posisi ujung benda terhadap garis skala.',
+  facts:[['Fungsi','Mengukur panjang, lebar, dan jarak lurus pada benda.'],['Bagian utama','Badan mistar, garis skala, angka skala, dan titik nol.'],['Skala terkecil','1 mm atau 0,1 cm pada mistar metrik di aktivitas ini.'],['Prinsip pembacaan','Sejajarkan titik nol dengan satu ujung benda, lalu baca skala di ujung lainnya.']],
+  example:'Contoh penerapan: mengukur panjang batang logam sebelum dipotong atau lebar pelat. Untuk diameter pipa, letakkan mistar melintasi pusat penampang dan baca jarak antartepi.',
+  steps:['Periksa kondisi tepi dan garis skala mistar.','Letakkan angka nol tepat pada salah satu ujung benda. Jika titik nol rusak, gunakan tanda skala lain dan hitung selisih pembacaan.','Posisikan mata tegak lurus di atas skala untuk mengurangi kesalahan paralaks.','Baca angka pada ujung benda dan tuliskan satuannya.'],
+  parts:[['Badan mistar','Bagian datar yang menjadi tempat garis skala dicetak.'],['Titik nol','Tanda awal pembacaan; sejajarkan dengan ujung benda.'],['Garis skala','Garis milimeter untuk menentukan panjang atau jarak.'],['Angka skala','Penanda nilai dalam cm atau mm agar pembacaan mudah.']],
+  svg:svgRuler
+ },
+ caliper:{
+  name:'Jangka Sorong',precision:'0,1 mm',
+  desc:'Jangka sorong merupakan alat ukur presisi yang memiliki skala utama dan skala nonius (vernier). Alat ini dapat digunakan untuk mengukur dimensi luar, dimensi dalam, serta kedalaman. Rahang bawah digunakan untuk mengukur diameter luar atau ketebalan, rahang atas untuk diameter bagian dalam, sedangkan batang kedalaman digunakan untuk mengukur kedalaman lubang. Contoh alat pada aktivitas ini menggunakan skala terkecil 0,1 mm.',
+  facts:[['Fungsi','Mengukur diameter luar, diameter dalam, ketebalan, dan kedalaman.'],['Bagian utama','Rahang luar, rahang dalam, skala utama, skala nonius, batang pengukur kedalaman, dan pengunci.'],['Skala terkecil','0,1 mm untuk contoh alat pada aktivitas ini.'],['Prinsip pembacaan','Skala utama dijumlahkan dengan hasil skala nonius.']],
+  example:'Contoh penerapan: rahang luar menjepit diameter poros atau pipa; rahang dalam mengukur diameter lubang; batang kedalaman mengukur kedalaman lubang atau celah.',
+  steps:['Periksa apakah kedua rahang bertemu pada angka nol dan amati kemungkinan kesalahan nol.','Untuk diameter luar, tempatkan benda di antara rahang luar. Untuk diameter dalam, gunakan rahang bagian atas.','Geser rahang hingga menyentuh benda dengan tekanan ringan.','Baca skala utama tepat di sebelah kiri angka nol nonius.','Temukan garis nonius yang berimpit dengan garis skala utama. Kalikan nomor garisnya dengan ketelitian alat.','Jumlahkan pembacaan skala utama dan skala nonius.'],
+  parts:[['Rahang luar','Sepasang rahang bawah untuk mengukur diameter luar atau ketebalan.'],['Rahang dalam','Rahang atas yang lebih kecil untuk mengukur diameter bagian dalam.'],['Skala utama','Skala tetap pada batang utama, dibaca di sebelah kiri nol nonius.'],['Skala nonius','Skala geser untuk memperoleh bagian pecahan dari skala utama.'],['Batang kedalaman','Batang tipis di ujung alat untuk mengukur kedalaman lubang.'],['Sekrup pengunci','Menahan posisi rahang agar tidak berubah saat pembacaan.']],
+  svg:()=>svgCaliper()
+ },
+ micro:{
+  name:'Mikrometer Sekrup',precision:'0,01 mm',
+  desc:'Mikrometer sekrup merupakan alat ukur presisi untuk mengukur ketebalan atau diameter luar benda berukuran kecil. Alat ini bekerja menggunakan mekanisme ulir. Ketika thimble diputar, spindle bergerak mendekati atau menjauhi anvil sehingga benda dapat dijepit di antara kedua permukaan ukurnya. Pembacaan dilakukan dengan menggabungkan skala utama pada sleeve dan skala putar pada thimble. Contoh mikrometer metrik pada aktivitas ini memiliki skala terkecil 0,01 mm. Gunakan ratchet stop agar tekanan pada benda tetap ringan dan lebih konsisten.',
+  facts:[['Fungsi','Mengukur ketebalan atau diameter luar benda berukuran kecil.'],['Bagian utama','Rangka U, anvil, spindle, sleeve/selubung, thimble, ratchet stop, dan pengunci.'],['Skala terkecil','0,01 mm untuk contoh mikrometer metrik pada aktivitas ini.'],['Prinsip pembacaan','Skala utama pada sleeve dijumlahkan dengan skala putar pada thimble dikalikan ketelitian.']],
+  example:'Contoh penerapan: mengukur ketebalan pelat baja tipis, diameter kawat, atau diameter luar batang kecil. Benda ditempatkan di antara permukaan ukur anvil dan spindle.',
+  steps:['Bersihkan permukaan anvil dan spindle, lalu periksa posisi nol saat keduanya dirapatkan menggunakan ratchet.','Putar thimble untuk membuka celah dan tempatkan benda di antara anvil dan spindle.','Putar ratchet perlahan sampai menyentuh benda. Jangan memaksa thimble.','Baca skala utama pada sleeve yang masih terlihat di tepi thimble.','Baca garis skala putar pada thimble yang sejajar dengan garis acuan.','Kalikan skala putar dengan 0,01 mm, lalu jumlahkan dengan skala utama.'],
+  parts:[['Rangka U','Rangka kaku yang menopang anvil dan mekanisme spindle.'],['Anvil','Permukaan ukur tetap tempat salah satu sisi benda menempel.'],['Spindle','Batang ukur bergerak yang mendekati anvil saat thimble diputar.'],['Sleeve / selubung','Bagian tetap yang memuat skala utama dan garis acuan.'],['Thimble','Selubung putar berskala yang menggerakkan spindle melalui ulir.'],['Ratchet stop','Pemutar berklik untuk memberi tekanan ukur yang lebih konsisten.'],['Pengunci','Menahan posisi spindle ketika hasil pengukuran akan dibaca.']],
+  svg:()=>svgMicrometer()
+ }
+};
+function selectToolInfo(type,el){
+ document.querySelectorAll('#tools .tool-choice').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');
+ const d=toolDetails[type];
+ document.getElementById('toolInfoName').textContent=d.name;document.getElementById('toolInfoHeading').textContent=d.name;
+ document.getElementById('toolInfoPrecision').innerHTML='<small>SKALA TERKECIL</small><strong>'+d.precision+'</strong>';
+ document.getElementById('toolInfoDesc').textContent=d.desc;document.getElementById('toolInfoSvg').innerHTML=d.svg();
+ document.getElementById('toolInfoFacts').innerHTML=d.facts.map(([k,v])=>'<div class="guide-fact"><b>'+k+'</b><span>'+v+'</span></div>').join('');
+ document.getElementById('toolInfoParts').innerHTML=(d.parts||[]).map(([k,v],i)=>'<div class="part-card"><b><span style="color:#d47a54;margin-right:6px">'+String(i+1).padStart(2,'0')+'</span>'+k+'</b><span>'+v+'</span></div>').join('');
+ document.getElementById('toolInfoExample').innerHTML='<b>Contoh penerapan</b><br>'+d.example;
+ document.getElementById('toolInfoSteps').innerHTML='<h4>Langkah penggunaan dan pembacaan</h4><ol>'+d.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+}
+function renderObjects(){document.querySelectorAll('#lab .tool-choice').forEach(b=>b.classList.toggle('active',b.dataset.tool===selectedTool));document.getElementById('categoryPills').innerHTML='';categories.forEach(([id,label])=>{let b=document.createElement('button');b.className='sample-pill'+(selectedCategory===id?' active':'');b.textContent=label;b.onclick=()=>{selectedCategory=id;selectedObject=null;renderObjects();resetMeasurement()};document.getElementById('categoryPills').appendChild(b)});let list=objects.filter(o=>o.cat===selectedCategory);document.getElementById('objectGrid').innerHTML='';list.forEach(o=>{let b=document.createElement('button');b.className='object-card'+(selectedObject?.id===o.id?' active':'');b.draggable=true;b.dataset.object=o.id;b.ondragstart=e=>e.dataTransfer.setData('text/object',o.id);b.onclick=()=>selectObject(o.id);b.innerHTML='<span class="object-icon">'+objectSvg(o)+'</span><b>'+o.name+'</b>';document.getElementById('objectGrid').appendChild(b)});if(selectedObject)updateZone()}
+function chooseLabTool(type,el){selectedTool=type;document.querySelectorAll('#lab .tool-choice').forEach(b=>b.classList.toggle('active',b===el));resetMeasurement();if(selectedObject)updateZone()}
+function isToolCompatible(obj,tool){
+ if(obj.dimension==='panjang')return tool==='ruler';
+ if(obj.dimension==='diameter')return tool==='caliper'||(tool==='ruler'&&obj.shape==='pipa');
+ if(obj.dimension==='ketebalan')return tool==='micro'||tool==='caliper';
+ return tool===obj.tool;
+}
+function selectObject(id){selectedObject=objects.find(o=>o.id===id);renderObjects();updateZone()}
+function allowMeasureDrop(e){e.preventDefault();document.getElementById('dropMeasureZone').classList.add('over')}
+function leaveMeasureDrop(e){document.getElementById('dropMeasureZone').classList.remove('over')}
+function dropMeasureObject(e){e.preventDefault();document.getElementById('dropMeasureZone').classList.remove('over');let id=e.dataTransfer.getData('text/object');if(id)selectObject(id)}
+let labMode='simulasi';
+function setLabMode(mode,btn){
+ labMode=mode;document.querySelectorAll('.lab-mode-row button').forEach(b=>b.classList.toggle('active',b===btn));
+ const copy={simulasi:'Pilih sampel benda kerja, tentukan alat ukur yang sesuai, lalu amati penempatan benda pada instrumen.',eksplorasi:'Amati komponen alat ukur dan perhatikan fungsi setiap bagian. Gunakan panel Kenali Alat Ukur untuk mempelajari nama dan kegunaannya.',latihan:'Amati skala pada instrumen. Catat skala utama dan skala nonius atau skala putar sebelum memeriksa hasil pengukuran.',kuis:'Uji pemahamanmu: pilih alat yang tepat untuk benda kerja dan jelaskan bagian dimensi yang akan diukur.'};
+ document.getElementById('labModeDescription').textContent=copy[mode];
+ const extra=document.getElementById('labModeExtra');
+ if(mode==='kuis'){
+  const q=selectedTool==='caliper'
+   ? {q:'Pada jangka sorong, bagian skala yang dibaca tepat di sebelah kiri angka nol nonius disebut …',opts:['Skala utama','Skala nonius','Skala putar'],a:0,why:'Skala utama dibaca terlebih dahulu pada posisi tepat di sebelah kiri nol nonius.'}
+   : selectedTool==='micro'
+    ? {q:'Pada mikrometer sekrup, bagian yang diputar untuk menggerakkan spindle adalah …',opts:['Anvil','Thimble','Sleeve'],a:1,why:'Thimble merupakan bagian putar yang menggerakkan spindle melalui mekanisme ulir.'}
+    : {q:'Saat mengukur panjang batang dengan mistar, bagian awal benda sebaiknya disejajarkan dengan …',opts:['Angka nol','Angka lima','Ujung badan mistar tanpa melihat skala'],a:0,why:'Titik nol disejajarkan dengan salah satu ujung benda agar panjang dapat dibaca langsung.'};
+  extra.innerHTML='<div class="lab-section-card" style="margin:10px 0 16px;background:linear-gradient(110deg,#fff4e9,#f1effb)"><b style="color:#315f69">Kuis cepat · '+toolNames[selectedTool]+'</b><p style="margin:8px 0 12px;font-weight:700;color:#334f5c">'+q.q+'</p><div class="quiz-inline-options">'+q.opts.map((o,i)=>'<button class="sample-pill" type="button" onclick="checkLabQuiz('+i+','+q.a+',this)">'+String.fromCharCode(65+i)+'. '+o+'</button>').join('')+'</div><div id="labQuizFeedback" class="instruction" style="margin-top:10px"></div></div>';
+ }else{extra.innerHTML='';}
+ if(selectedObject)updateZone();
+}
+function checkLabQuiz(choice,answer,btn){
+ const all=btn.parentElement.querySelectorAll('button');all.forEach(x=>x.disabled=true);
+ const fb=document.getElementById('labQuizFeedback');
+ if(choice===answer){btn.style.background='linear-gradient(#e1f5e7,#ccebd8)';btn.style.borderColor='#48a36b';fb.textContent='Tepat! '+(selectedTool==='caliper'?'Skala utama dibaca sebelum skala nonius.':selectedTool==='micro'?'Thimble menggerakkan spindle.':'Titik nol menjadi acuan awal pembacaan.');}
+ else{btn.style.background='linear-gradient(#fde7e4,#f8d4d0)';btn.style.borderColor='#d97868';fb.textContent='Belum tepat. Coba pelajari kembali bagian alat dan cara penggunaannya pada menu Kenali Alat Ukur.';}
+}
+function updateZone(){
+ if(!selectedObject)return;
+ document.getElementById('measureZoneTitle').textContent=selectedObject.name+' · '+selectedObject.desc;
+ document.getElementById('labReadout').innerHTML='<small>SIAP DIUKUR · '+toolNames[selectedTool].toUpperCase()+'</small><strong>--.--</strong><em>mm</em>';
+ document.getElementById('labInstrumentArt').innerHTML=measurementSceneSvg(selectedObject,selectedTool);
+ const control=document.getElementById('labReadingControl');
+ control.style.display='none';control.innerHTML='';
+ document.getElementById('labFeedback').textContent=isToolCompatible(selectedObject,selectedTool)?'Benda ditampilkan pada posisi pengukuran. Amati alat dan skala yang digunakan.':'Perhatikan kesesuaian alat dengan bagian benda yang diukur. Alat yang sesuai untuk tugas ini: '+toolNames[selectedObject.tool]+'.';
+}
+function updateLabReading(v){
+ const n=Number(v),digits=selectedTool==='caliper'?1:2;
+ const label=document.getElementById('labSliderValue');if(label)label.textContent=n.toFixed(digits)+' mm';
+ document.getElementById('labReadout').innerHTML='<small>SIMULASI PEMBACAAN</small><strong>'+n.toFixed(digits).replace('.',',')+'</strong><em>mm</em>';
+}
+function performMeasurement(){if(!selectedObject){toast('Pilih benda kerja terlebih dahulu.');return}if(!isToolCompatible(selectedObject,selectedTool)){document.getElementById('labReadout').innerHTML='<small>ALAT KURANG SESUAI</small><strong>—</strong><em>pilih alat lain</em>';document.getElementById('labFeedback').textContent='Periksa kembali bagian benda yang diukur dan fungsi alat. Pilih alat yang sesuai agar hasil pembacaan dapat digunakan.';toast('Pilih alat ukur yang sesuai.');return}let value=Number(selectedObject.value);let digits=selectedTool==='ruler'?0:selectedTool==='caliper'?1:2;let shown=value.toFixed(digits).replace('.',',');document.getElementById('labReadout').innerHTML='<small>HASIL PENGUKURAN</small><strong>'+shown+'</strong><em>mm</em>';document.getElementById('labFeedback').innerHTML='✔ Hasil pengukuran sampel <b>'+shown+' mm</b>. '+selectedObject.desc+'<br>Skala terkecil alat: '+(precision[selectedTool]+' mm')+'.';document.getElementById('labInstrumentArt').innerHTML=measurementSceneSvg(selectedObject,selectedTool);if(!measuredSet.has(selectedObject.id)){measurementLog.unshift({name:selectedObject.short,tool:toolNames[selectedTool],value:shown});measuredSet.add(selectedObject.id);addXP(10)}renderLog();toast('Pengukuran selesai')}
+function renderLog(){let b=document.getElementById('measurementLog');b.innerHTML=measurementLog.length?measurementLog.slice(0,8).map(x=>'<tr><td>'+x.name+'</td><td>'+x.tool+'</td><td><b>'+x.value+' mm</b></td></tr>').join(''):'<tr><td colspan="3">Belum ada pengukuran.</td></tr>'}
+function resetMeasurement(){const c=document.getElementById('labReadingControl');if(c){c.style.display='none';c.innerHTML=''}document.getElementById('labReadout').innerHTML='<small>HASIL PENGUKURAN</small><strong>--.--</strong><em>mm</em>';document.getElementById('labFeedback').textContent='Pilih alat dan benda kerja yang sesuai, kemudian lakukan pengukuran.';document.getElementById('labInstrumentArt').innerHTML='';document.getElementById('measureZoneTitle').textContent='Pilih benda kerja';document.getElementById('labInstrumentArt').innerHTML='<div style="color:#688078;font-size:12px;font-weight:800">Pilih benda dan alat ukur untuk melihat simulasi pemeriksaan.</div>';}
+function openChallenge(){challengeStarted=true;showScreen('challenge');resetChallenge()}
+const questions=[
+ {topic:'MEMBILANG ATAU MENGUKUR',q:'Di dalam kotak perkakas terdapat 18 baut. Kegiatan menentukan jumlah baut tersebut termasuk ...',opts:['Membilang','Mengukur','Mengestimasi'],a:0,why:'Membilang digunakan untuk menentukan banyak objek diskrit, misalnya jumlah baut.'},
+ {topic:'MEMBILANG ATAU MENGUKUR',q:'Teknisi ingin mengetahui panjang batang baja sebelum dipotong. Kegiatan ini termasuk ...',opts:['Membilang','Mengukur','Mengelompokkan'],a:1,why:'Panjang merupakan besaran yang dibandingkan dengan satuan panjang menggunakan alat ukur.'},
+ {topic:'PEMILIHAN ALAT',q:'Alat yang paling sesuai untuk mengukur panjang batang baja yang relatif panjang adalah ...',opts:['Mistar','Mikrometer sekrup','Termometer'],a:0,why:'Mistar dapat digunakan untuk mengukur panjang atau jarak lurus pada benda kerja.'},
+ {topic:'PEMILIHAN ALAT',q:'Untuk mengukur diameter luar poros logam dengan ketelitian lebih baik daripada mistar, alat yang sesuai adalah ...',opts:['Jangka sorong','Meteran kain','Timbangan'],a:0,why:'Rahang luar jangka sorong dapat menjepit poros untuk mengukur diameter luarnya.'},
+ {topic:'PEMILIHAN ALAT',q:'Ketebalan pelat baja tipis perlu diperiksa dengan alat ukur presisi. Pilihan yang paling sesuai adalah ...',opts:['Mistar kayu','Mikrometer sekrup','Meteran gulung'],a:1,why:'Mikrometer sekrup dirancang untuk mengukur ketebalan atau diameter luar benda kecil dengan ketelitian tinggi.'},
+ {topic:'KETELITIAN ALAT',q:'Pada contoh alat di laboratorium ini, skala terkecil mistar adalah ...',opts:['1 mm','0,1 mm','0,01 mm'],a:0,why:'Mistar pada aktivitas ini memiliki skala terkecil 1 mm.'},
+ {topic:'KETELITIAN ALAT',q:'Pada contoh alat di laboratorium ini, skala terkecil jangka sorong adalah ...',opts:['1 mm','0,1 mm','0,01 mm'],a:1,why:'Jangka sorong pada aktivitas ini memiliki skala terkecil 0,1 mm.'},
+ {topic:'KETELITIAN ALAT',q:'Pada contoh alat di laboratorium ini, skala terkecil mikrometer sekrup adalah ...',opts:['1 mm','0,1 mm','0,01 mm'],a:2,why:'Mikrometer sekrup pada aktivitas ini memiliki skala terkecil 0,01 mm.'},
+ {topic:'CARA PENGUKURAN',q:'Saat mengukur panjang benda dengan mistar, titik awal benda sebaiknya disejajarkan dengan ...',opts:['Angka nol pada mistar','Angka lima pada mistar tanpa perhitungan','Ujung mistar tanpa melihat skala'],a:0,why:'Titik nol menjadi acuan awal pembacaan. Jika titik nol rusak, gunakan skala lain dan hitung selisihnya.'},
+ {topic:'PEMILIHAN ALAT YANG TEPAT',q:'Mengapa alat ukur harus dipilih sesuai dengan benda dan bagian yang diukur?',opts:['Agar hasil selalu berupa bilangan bulat','Karena setiap alat memiliki fungsi dan ketelitian berbeda','Agar semua benda memiliki ukuran sama'],a:1,why:'Pemilihan alat harus mempertimbangkan jenis besaran, bentuk benda, dan ketelitian yang diperlukan.'}
+];let challengeIndex=0,challengeScore=0,challengeAnswered=false,challengeStarted=false;
+function renderChallenge(){let q=questions[challengeIndex];document.getElementById('challengeTopic').textContent=q.topic;document.getElementById('challengeNo').textContent=String(challengeIndex+1).padStart(2,'0')+' / '+String(questions.length).padStart(2,'0');document.getElementById('challengeCount').textContent='Kasus '+(challengeIndex+1)+' dari '+questions.length;document.getElementById('challengeScore').textContent=challengeScore;document.getElementById('challengeProgress').style.width=(((challengeIndex+1)/questions.length)*100)+'%';document.getElementById('challengeQuestion').textContent=q.q;document.getElementById('challengeOptions').innerHTML='';q.opts.forEach((o,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+o;b.onclick=()=>answerChallenge(i,b);document.getElementById('challengeOptions').appendChild(b)});document.getElementById('challengeFeedback').classList.add('hidden');document.getElementById('challengeNext').disabled=true;document.getElementById('challengeFinal').classList.add('hidden');challengeAnswered=false}
+function answerChallenge(i,btn){if(challengeAnswered)return;challengeAnswered=true;let q=questions[challengeIndex],ok=i===q.a;if(ok){challengeScore+=10;}document.querySelectorAll('#challengeOptions .option').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('correct');else if(j===i)b.classList.add('wrong')});let f=document.getElementById('challengeFeedback');f.classList.remove('hidden');f.innerHTML=(ok?'✔ <b>Jawaban tepat!</b> ':'Belum tepat. ')+q.why;document.getElementById('challengeScore').textContent=challengeScore;document.getElementById('challengeNext').disabled=false}
+function nextChallenge(){if(!challengeAnswered)return;if(challengeIndex<questions.length-1){challengeIndex++;renderChallenge()}else{document.getElementById('challengeFinal').classList.remove('hidden');document.getElementById('challengeFinal').innerHTML='<div style="font-size:46px">🏆</div><h3 style="color:#23536a">Tantangan selesai!</h3><p>Kamu memperoleh '+challengeScore+' dari 100 poin.</p><button class="btn3d green" onclick="resetChallenge()">Coba Lagi</button><button class="btn3d cream" onclick="showScreen(&quot;explore&quot;)">Kembali ke Pusat Eksplorasi</button>';document.getElementById('challengeNext').disabled=true;}}
+function resetChallenge(){challengeIndex=0;challengeScore=0;challengeAnswered=false;renderChallenge()}
+document.addEventListener('DOMContentLoaded',()=>{selectToolInfo('ruler',document.querySelector('#tools .tool-choice'));renderObjects();renderCount();});
+</script>
+</body></html>
